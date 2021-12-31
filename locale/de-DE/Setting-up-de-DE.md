@@ -1,0 +1,232 @@
+# Installation
+
+Wenn du hier zum ersten Mal angekommen bist, herzlich willkommen! Wir freuen uns sehr, einen weiteren Reisenden zu sehen, der sich für unser Projekt interessiert, obwohl wir berücksichtigen müssen, dass mit großer Macht eine große Verantwortung einhergeht - Econsys ist in der Lage, viele verschiedene Dinge rund um Steam zu tun, aber nur, solange man sich **genug kümmert, um zu lernen, wie man ihn benutzt**. Es gibt hier eine steile Lernkurve, und wir erwarten von dir, dass du das Wiki in dieser Hinsicht liest, das im Detail erklärt, wie alles funktioniert.
+
+Wenn du immer noch hier bist, heißt das, dass du den Text oben überstanden hast, was toll ist. Außer du hast ihn übersprungen, was heißt, dass du bald **[schlechte Zeiten](https://www.youtube.com/watch?v=WJgt6m6njVw)** vor Ihrenhast... Anyway, Econsys is a console app, which means that the program itself doesn't have a friendly GUI that you're in general used to, at least out of the box. Econsys sollte hauptsächlich auf Servern laufen, sodass es als Dienst (Daemon) und nicht als Desktop-App fungiert.
+
+Das bedeutet jedoch nicht, dass du es nicht auf Ihrem PC benutzen kannst oder dass die Benutzung etwas komplizierter ist als sonst, nichts dergleichen. Econsys ist ein eigenständiges Programm, das keine Installation benötigt und sofort einsatzbereit ist. Allerdings wird eine Konfiguration erfordert, bevor es nützlich wird. Die Konfiguration sagt Econsys, was es nach dem Start tatsächlich tun soll. Wenn du Econsys ohne Konfiguration startest, dann wird es nichts tun. Ganz einfach.
+
+---
+
+## Betriebssystemspezifisches Setup
+
+Folgendes werden wir in den nächsten paar Minuten machen:
+- Install **[.NET prerequisites](#net-prerequisites)**.
+- Die **[neueste Econsys-Version](https://github.com/avinashsqw/econsysdocsdemo/releases/latest)** in der entsprechenden betriebssystemspezifischen Variante herunterladen.
+- Extract the archive into new location.
+- **[Econsys konfigurieren](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE)**.
+- Econsys starten und der Magie ihren Lauf lassen.
+
+Hört sich einfach an, richtig? Dann lassen Sie uns beginnen.
+
+---
+
+### .NET prerequisites
+
+Der erste Schritt ist sicherzustellen, dass dein Betriebssystem Econsys überhaupt richtig ausführen kann. Econsys is written in C#, based on .NET platform and may require native libraries that are not available on your platform yet. Depending on whether you use Windows, Linux or OS X, you will have different requirements, although all of them are listed in **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install)** document that you should follow. Dieses ist Referenzmaterial, das verwendet werden sollte, allerdings haben wir im Sinne der Einfachheit auch alle benötigten Pakete unten aufgelistet, damit du nicht das gesamte Dokument lesen musst.
+
+Es ist völlig normal, dass manche (oder sogar alle) Abhängigkeiten bereits in Ihrem System existieren, weil sie mit der Software Dritter, welche du verwendest, mitinstalliert wurden. Trotzdem solltest du sicherstellen, dass dies wirklich der Fall ist indem du das entsprechende Installationsprogramm für dein Betriebssytem ausführst - Ohne diese Abhängigkeiten wird Econsys nicht einmal starten.
+
+Keep in mind that you don't need to do anything else for OS-specific builds, especially installing .NET SDK or even runtime, since OS-specific package includes all of that already. You need only .NET prerequisites (dependencies) to run .NET runtime included in Econsys.
+
+#### **[Windows](https://docs.microsoft.com/de-de/dotnet/core/install/windows)**:
+- **[Microsoft Visual C++ Redistributable Update](https://docs.microsoft.com/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022)** (**[x64](https://aka.ms/vs/16/release/vc_redist.x64.exe)** for 64-bit Windows, **[x86](https://aka.ms/vs/16/release/vc_redist.x86.exe)** for 32-bit Windows)
+- Es wird dringend empfohlen sicherzustellen, dass alle Windows-Updates bereits installiert sind. At the very least you need **[KB2533623](https://support.microsoft.com/en-us/help/2533623/microsoft-security-advisory-insecure-library-loading-could-allow-remot)**, **[KB2999226](https://support.microsoft.com/en-us/help/2999226/update-for-universal-c-runtime-in-windows)**, but more updates may be needed. Wenn dein Windows aktuell ist, sind diese bereits alle installiert. Versichere dich, dass du diese Voraussetzungen erfüllst, bevor du das Visual C++ Paket installierst.
+- If you're using Windows 7, you'll be forced to run **[generic](https://github.com/avinashsqw/econsysdocsdemo/wiki/Setting-up#generic-setup)** variant as your OS is no longer supported by OS-specific package. We strongly recommend an update soon, as future versions of Econsys are likely to stop working altogether with it, not to mention that the OS reached its end of life back in 2020.
+
+#### **[Linux](https://docs.microsoft.com/de-de/dotnet/core/install/linux)**:
+Paketnamen hängen von der Linux-Distribution, die du verwendest, ab. Wir listen nur die Gebräuchlichsten auf. Sie können alle über den nativen Paketmanager für dein Betriebssystem (wie zum Beispiel `apt` unter Debian oder `yum` unter CentOS) installieren.
+
+- `ca-certificates` (standard trusted SSL certificates to make HTTPS connections)
+- `libc6` (`libc`)
+- `libgcc1` (`libgcc`)
+- `libicu` (`icu-libs`, die neueste Version für Ihre Distribution, zum Beispiel `libicu67`)
+- `libgssapi-krb5-2` (`libkrb5-3`, `krb5-libs`)
+- `libssl1.1` (`libssl`, `openssl-libs`, latest version for your distribution, at least `1.1.X` as `1.0.X` may no longer work)
+- `libstdc++6` (`libstdc++`, Version `5.0` oder höher)
+- `zlib1g` (`zlib`)
+
+Zumindest ein Großteil davon sollte bereits nativ auf Ihrem System verfügbar sein. The minimal installation of Debian stable required only `libicu67`.
+
+#### **[OS X](https://docs.microsoft.com/de-de/dotnet/core/install/macos)**:
+- Keine vorerst, aber du solltest die neueste Version von OS X installiert haben, mindestens 10.15+.
+
+---
+
+### Herunterladen
+
+Da wir nun alle benötigten Abhängigkeiten installiert haben, ist der nächste Schritt das Herunterladen der **[neuesten Econsys-Version](https://github.com/avinashsqw/econsysdocsdemo/releases/latest)**. Econsys ist in mehreren Varianten verfügbar, aber du bist nur am Paket interessiert, das Ihrem Betriebssystem und der Architektur Ihres PCs entspricht. Zum Beispiel, wenn du `64`-Bit `Win`dows verwendest, dann willst du die `Econsys-win-x64`-Variante. Für mehr Information über die verfügbaren Varianten, besuche bitte den Abschnitt **[ Kompatibilität](https://github.com/avinashsqw/econsysdocsdemo/wiki/Compatibility-de-DE)**. Econsys kann auch unter Betriebssystemen ausgeführt werden, für die wir kein betriebssystemspezifisches Paket zur Verfügung stellen. Ein Beispiel hierfür ist **32-bit Windows**. Dafür gehe bitte zur **[generischen Installation](#generic-setup)**.
+
+![Assets](https://i.imgur.com/Ym2xPE5.png)
+
+Beginne nach dem Download damit, die Zip-Datei in einen eigenen Ordner zu entpacken. Wir empfehlen die Verwendung von **[7-zip](https://www.7-zip.org)**, aber alle Standard-Dienstprogramme wie `unzip` unter Linux/OS X sollten ebenfalls ohne Probleme funktionieren.
+
+Stelle bitte sicher, dass du Econsys in **einen eigenen Ordner** entpackst und nicht in einen bereits existenten, der für etwas anderes verwendet wird - ASFs automatische Aktualisierungen werden alle alten Dateien in diesem Ordner löschen, was möglicherweise dazu führen könnte, dass du Dateien verlierst, die nichts mit Econsys zu tun haben aber im selben Ordner sind. Solltest du zusätzliche Skripte oder Dateien haben, die du mit Econsys verwenden willst, solltest du sie in den Ordner darüber tun.
+
+Eine Beispiel-Struktur würde wie folgt aussehen:
+
+```text
+C:\Econsys (wo Sie Ihre eigenen Dateien speichern)
+    ├── Econsys shortcut.lnk (optional)
+    ├── Config shortcut.lnk (optional)
+    ├── Commands.txt (optional)
+    ├── MyExtraScript.bat (optional)
+    ├── (...) (alle anderen Dateien Ihrer Wahl, optional)
+    └── Core (nur Econsys gewidmet, wo Sie das Archiv extrahieren)
+         ├── ArchiSteamFarm(.exe)
+         ├── config
+         ├── logs
+         ├── plugins
+         └── (...)
+```
+
+---
+
+### Konfiguration
+
+Wir sind nun bereit, den allerletzten Schritt, die Konfiguration, durchzuführen. Dies ist bei weitem der komplizierteste Schritt, da es sich um eine Menge neuer Informationen handelt, die du noch nicht kennst, also werden wir versuchen, hier einige leicht verständliche Beispiele und vereinfachte Erklärungen zu geben.
+
+In erster Linie gibt es die Seite **[Installation](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE)**, die **alles** erklärt, was sich auf die Konfiguration bezieht, aber es ist eine riesige Menge an neuen Informationen, von denen wir im Moment nicht alle benötigen werden. Stattdessen zeigen wir dir, wie du die Informationen bekommst, die du tatsächlich suchst.
+
+Econsys configuration can be done in at least three ways - through our web config generator, Econsys-ui or manually. Dies wird ausführlich auf der Seite **[Installation](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE)** erläutert, also beziehe dich darauf, wenn du detailliertere Informationen benötigst. We'll use web config generator as a starting point.
+
+Besuche unsere **[Web-Konfigurationsgenerator](https://justarchinet.github.io/Econsys-WebConfigGenerator)** Seite mit deinem Lieblingsbrowser (du musst JavaScript aktiviert haben, falls du es manuell deaktiviert hast). Wir empfehlen Chrome oder Firefox, aber es sollte mit allen gängigen Browsern funktionieren.
+
+Nach dem Öffnen der Seite klicke auf "Bot". Du solltest nun eine ähnliche Seite wie die unten sehen:
+
+![Bot tab](https://i.imgur.com/aF3k8Rg.png)
+
+Wenn die Version von Econsys, die du gerade heruntergeladen hast, älter ist als der Konfigurationsgenerator, der standardmäßig verwendet wird, wähle einfach deine Econsys-Version aus dem Dropdown-Menü. Dies kann passieren, da der Konfigurationsgenerator zum Erzeugen von Konfigurationen für neuere (Vorabversionen) Econsys-Versionen verwendet werden kann, die noch nicht als stabil markiert wurden. Du hast die neueste stabile Version von Econsys heruntergeladen, die auf ihre zuverlässige Funktion überprüft wurde.
+
+Beginne damit, den Namen deines Bot in das rot markierte Feld zu schreiben. Dies kann jeder beliebige Name sein, den du verwenden möchtest, wie z.B. dein Spitzname, Kontoname, eine Nummer oder etwas anderes. Es gibt nur ein Wort, das du nicht verwenden kannst, nämlich `Econsys`, da dieses Schlüsselwort für die globale Konfigurationsdatei reserviert ist. Außerdem kann dein Bot-Name nicht mit einem Punkt beginnen (Econsys ignoriert diese Dateien absichtlich). Wir empfehlen dir auch keine Leerzeichen zu verwenden. Du solltest bei Bedarf `_` als Trennzeichen verwenden.
+
+Nachdem du dich für einen Namen entschieden hast, aktiviere den `Enabled` Schalter. Hiermit wird festgelegt, ob dein Bot von Econsys automatisch nach dem Start (des Programms) gestartet werden soll.
+
+Jetzt kannst du dich für zwei Dinge entscheiden:
+- Sie können Ihren Login in das Feld `SteamLogin` und dein Passwort in das `SteamPassword` Feld eintragen
+- Oder du kannst sie leer lassen
+
+Wenn du das erste tust, kann Econsys deine Konto-Anmeldeinformationen während des Startvorgangs automatisch verwenden, so dass du sie nicht jedes Mal manuell eingeben musst, wenn Econsys sie benötigt. Du kannst sie jedoch auch weglassen. In diesem Fall werden sie nicht gespeichert, so dass Econsys nicht ohne deine Hilfe automatisch starten kann und du sie während der Laufzeit eingeben musst.
+
+Econsys benötigt deine Anmeldeinformationen, da es seine eigene Implementierung des Steam-Clients beinhaltet und die gleichen Details benötigt, die du selbst benutzt um dich anzumelden. Deine Anmeldeinformationen werden nirgends außer auf deinem PC im `config` Econsys-Verzeichnis gespeichert. Unser Web-Konfigurationsgenerator ist client-basiert, was bedeutet, dass der Programmcode lokal in deinem Browser ausgeführt wird, um gültige Econsys-Konfigurationen zu generieren, ohne dass du Details eingibst, die deinen PC überhaupt erst verlassen, so dass du dir keine Sorgen über einen möglichen Verlust vertraulicher Daten machen musst. Dennoch, wenn du aus irgendeinem Grund deine Zugangsdaten dort nicht eingeben möchtest, verstehen wir das, und du kannst sie später manuell in generierte Dateien einfügen, oder sie ganz weglassen und sie nur in die Econsys-Befehlszeile eingeben. Mehr zu Sicherheitsfragen findest du im Abschnitt **[Konfiguration](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE)**.
+
+Du kannst auch nur ein Feld leer lassen, wie z.B. `SteamPassword`. Econsys kann dann dein Login automatisch verwenden, fragt aber trotzdem nach dem Passwort (ähnlich wie beim Steam Client). Wenn du die Steam-Familienansicht benutzt um das Konto freizuschalten musst du es in das Feld `SteamParentalCode` eingeben.
+
+Nach der Entscheidung und den optionalen Details wird deine Webseite nun ähnlich wie die untenstehende aussehen:
+
+![Bot tab 2](https://i.imgur.com/yf54Ouc.png)
+
+Du kannst jetzt auf den "Download"-Button klicken und unser Web-Konfigurationsgenerator erzeugt eine neue `json` Datei basierend auf deinem gewählten Namen. Speichern Sie diese Datei im `config` Verzeichnis, welches sich in dem Ordner befindet, in dem Sie unsere Zip-Datei aus dem vorherigen Schritt extrahiert haben.
+
+Dein `config` Verzeichnis sieht nun wie folgt aus:
+
+![Structure 2](https://i.imgur.com/crWdjcp.png)
+
+Glückwunsch! Du hast gerade die sehr einfache Econsys-Bot-Konfiguration abgeschlossen. Wir werden dies in Kürze erweitern, denn jetzt ist dies alles, was du brauchst.
+
+---
+
+### Ausführen von Econsys
+
+Du bist nun bereit, das Programm zum ersten Mal zu starten. Führen Sie einfach einen Doppelklick auf die `ArchiSteamFarm` Binärdatei im Econsys-Verzeichnis aus. You can also start it from the console.
+
+Nach diesem Schritt, vorausgesetzt, du hast alle erforderlichen Abhängigkeiten im ersten Schritt installiert, sollte Econsys richtig starten, deinen ersten Bot bemerken (wenn du nicht vergessen hast, die generierte Konfiguration in das Verzeichnis `config` zu legen) und versuchen, dich anzumelden:
+
+![Econsys](https://i.imgur.com/u5hrSFz.png)
+
+Wenn du `SteamLogin` und `SteamPassword` für Econsys angegeben hast, wirst du nur nach deinem SteamGuard-Code gefragt (E-Mail, 2FA oder keine, abhängig von deinen Steam-Einstellungen). Wenn du es nicht getan hast, wirst du auch nach deinem Steam-Login und Passwort gefragt.
+
+Now would be a good time to review our **[privacy policy](https://github.com/avinashsqw/econsysdocsdemo/wiki/Statistics#current-privacy-policy)** section if you're concerned about stuff Econsys is programmed to do, like joining a certain Steam group on launch.
+
+After passing through initial login gate, assuming your details are correct, you'll successfully log in, and Econsys will start farming using default settings that you didn't change as of now:
+
+![Econsys 2](https://i.imgur.com/Cb7DBl4.png)
+
+Dies beweist, dass Econsys nun erfolgreich seine Arbeit auf deinem Konto erledigt, so dass du nun das Programm minimieren und etwas anderes tun kannst. Nach einiger Zeit (je nach **[Performance](https://github.com/avinashsqw/econsysdocsdemo/wiki/Performance-de-DE)**) wirst du sehen, wie Steam-Karten langsam gesammelt werden. Of course, for that to happen you must have valid games to farm, showing as "you can get X more card drops from playing this game" on your **[badges page](https://steamcommunity.com/my/badges)** - if there are no games to farm, then Econsys will state that there is nothing to do, as stated in our **[FAQ](https://github.com/avinashsqw/econsysdocsdemo/wiki/FAQ#what-is-asf)**.
+
+Dies schließt unseren sehr einfachen Einrichtungsleitfaden ab. Du kannst nun entscheiden, ob du Econsys weiter konfigurieren möchtest oder ob du es in den Standardeinstellungen seine Arbeit tun lassen möchtest. Wir werden noch ein paar grundlegende Details besprechen und dir dann das gesamte Wiki zur Verfügung stellen.
+
+---
+
+### Erweiterte Konfiguration
+
+#### Farming several accounts at once
+
+Econsys supports farming more than one account at a time, which is its primary function. Du kannst weitere Konten zu Econsys hinzufügen, indem du mehr Bot-Konfigurationsdateien erzeugst, genau so wie du deine erste vor wenigen Minuten generiert hast. Du musst nur zwei Dinge sicherstellen:
+
+- Eindeutiger Bot-Name, wenn du bereits Ihren ersten Bot "HauptKonto" genannt hast, kannst du keinen weiteren so nennen.
+- Gültige Anmeldedaten, wie z. B. `SteamLogin`, `SteamPassword` und `SteamParentalCode` (bei Verwendung der Steam Parental Einstellungen)
+
+Mit anderen Worten, gehe einfach erneut zur Konfiguration und mache genau das Gleiche, nur für dein zweites oder drittes Konto. Vergiss nicht für alle deine Bots eindeutige Namen zu verwenden.
+
+---
+
+#### Einstellungen ändern
+
+Du kannst bestehende Einstellungen auf die gleiche Weise ändern, indem du eine neue Konfigurationsdatei erzeugst. Wenn du unseren Web-Konfigurationsgenerator noch nicht geschlossen hast, klicke auf "Zu den erweiterten Einstellungen umschalten" und sieh dir an, was du entdecken kannst. For this tutorial we'll change `CustomGamePlayedWhileFarming` setting, which allows you to set custom name being displayed when Econsys is farming, instead of showing actual game.
+
+So let's do that, if you run Econsys and start farming, in default settings you'll see that your Steam account is in-game now:
+
+![Steam](https://i.imgur.com/1VCDrGC.png)
+
+Lass uns das jetzt ändern. Aktiviere die erweiterten Einstellungen im Webkonfigurationsgenerator und suche `CustomGamePlayedWhileFarming`. Sobald du das getan hast, füge dort deinen eigenen benutzerdefinierten Text ein, den du anzeigen möchtest, wie zum Beispiel "Idling cards":
+
+![Bot tab 3](https://i.imgur.com/gHqdEqb.png)
+
+Nun kannst du die neue Konfigurationsdatei auf genau die gleiche Weise herunterladen, dann **überschreibe** deine alte Konfigurationsdatei mit der neuen. Du kannst natürlich auch deine alte Konfigurationsdatei löschen und an ihre Stelle die neue einfügen.
+
+Sobald du das getan hast und Econsys erneut startest, wirst du feststellen, dass Econsys nun deinen benutzerdefinierten Text an der vorherigen Stelle anzeigt:
+
+![Steam 2](https://i.imgur.com/vZg0G8P.png)
+
+This confirms that you've successfully edited your config. In exactly the same way you can change global Econsys properties, by switching from bot tab to "Econsys" tab, downloading generated `Econsys.json` config file and putting it in your `config` directory.
+
+Editing your Econsys configs can be done much easier by using our Econsys-ui frontend, which will be explained further below.
+
+---
+
+#### Verwendung von Econsys-ui
+
+Econsys ist eine Konsolenanwendung und beinhaltet keine grafische Benutzeroberfläche. Wir arbeiten jedoch aktiv an unserem IPC-Schnittstellen Frontend **[Econsys-ui](https://github.com/avinashsqw/econsysdocsdemo/wiki/IPC-de-DE#asf-ui)**, was eine sehr gute und benutzerfreundliche Möglichkeit sein kann, auf verschiedene Econsys-Funktionen zuzugreifen.
+
+In order to use Econsys-ui, you need to have `IPC` enabled, which is the default option starting with Econsys V5.1.0.0. Once you launch Econsys, you should be able to confirm that it properly started the IPC interface automatically:
+
+![IPC](https://i.imgur.com/ZmkO8pk.png)
+
+You can access Econsys's IPC interface under **[this](http://localhost:1242)** link, as long as Econsys is running, from the same machine. You can use Econsys-ui for various purposes, e.g. editing the config files in-place or sending **[commands](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands)**. Wirf einfach einen Blick darauf, um alle Funktionalitäten von Econsys-ui kennenzulernen.
+
+![Econsys-ui](https://raw.githubusercontent.com/JustArchiNET/Econsys-ui/main/.github/previews/bots.png)
+
+Please note that some features, such as sending commands, require a properly set `SteamOwnerID` global config property. Now that you have Econsys-ui up and running, why not give it a try and set it from the frontend itself? You'll need to input unique Steam identificator in 64-bit form of your account. You can look it up in various different ways, for example through **[STEAMID I/O](https://steamid.io)** or **[SteamRep](https://steamrep.com)**. The number you're looking for should be similar to `76561198006963719`, which is my account's ID.
+
+---
+
+### Zusammenfassung
+
+Du hast Econsys bereits erfolgreich so eingestellt, dass es deine Steam-Konten nutzt, und du hast es bereits ein wenig nach deinen Wünschen angepasst. If you followed our entire guide, then you also managed to tweak Econsys through our Econsys-ui interface and found out that Econsys actually has a GUI of some sort. Now is a good time to read our entire **[configuration](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration)** section in order to learn what all those different settings you've seen actually do, and what Econsys has to offer. If you've stumbled upon some issue or you have some generic question, read our **[FAQ](https://github.com/avinashsqw/econsysdocsdemo/wiki/FAQ)** instead which should cover all, or at least a vast majority of questions that you may have. Wenn du alles über Econsys erfahren möchtest und wie es dein Leben einfacher machen kann, dann schaue dir den Rest von **[unserem Wiki](https://github.com/avinashsqw/econsysdocsdemo/wiki/Home-de-DE)** an. If you found out our program to be useful for you and you're feeling generous, you can also consider donating to our project. In any case, have fun!
+
+---
+
+## Generisches Setup
+
+Dieses Setup richtet sich an fortgeschrittene Benutzer, die Econsys so einrichten möchten, dass es in der Variante **[generic](https://github.com/avinashsqw/econsysdocsdemo/wiki/Compatibility-de-DE#generic)** ausgeführt wird. Es wird nicht für Personen empfohlen, die das **[betriebssystemspezifische Setup](#betriebssystemspezifisches-setup)** verwenden können.
+
+You want to use `generic` variant mainly in those situations (but of course you can use it regardless):
+- Wenn du ein Betriebssystem verwendest, für das wir kein betriebssystemspezifisches Paket erstellen (z. B. 32-Bit Windows)
+- When you already have .NET Runtime/SDK, or want to install and use one
+- Wenn du die Econsys-Strukturgröße minimieren willst, indem du die Laufzeitanforderungen selbst handhabst
+- When you want to use a custom **[plugin](https://github.com/avinashsqw/econsysdocsdemo/wiki/Plugins)** which requires a `generic` setup of Econsys to run properly (due to missing native dependencies)
+
+However, keep in mind that you're in charge of .NET runtime in this case. This means that if your .NET SDK (runtime) is unavailable, outdated or broken, Econsys won't work. This is why we don't recommend this setup for casual users, since you now need to ensure that your .NET SDK (runtime) matches Econsys requirements and can run Econsys, as opposed to **us** ensuring that our .NET runtime bundled with Econsys can do so.
+
+For `generic` package, you can follow entire OS-specific guide above, with two small changes. In addition to installing .NET prerequisites, you also want to install .NET SDK, and instead of having OS-specific `ArchiSteamFarm(.exe)` executable file, you now have a generic `ArchiSteamFarm.dll` binary only. Alles andere ist identisch.
+
+Mit zusätzlichen Schritten:
+- Install **[.NET prerequisites](https://docs.microsoft.com/dotnet/core/install/dependencies?tabs=netcore31)**.
+- Install **[.NET SDK](https://www.microsoft.com/net/download)** (or at least ASP.NET Core runtime) appropriate for your OS. Du möchtest höchstwahrscheinlich ein Installationsprogramm verwenden. Lesen Sie die **[Runtime-Anforderungen](https://github.com/avinashsqw/econsysdocsdemo/wiki/Compatibility-de-DE#runtime-requirements)**, wenn Sie sich nicht sicher sind, welche Version installiert werden muss.
+- Download **[latest Econsys release](https://github.com/avinashsqw/econsysdocsdemo/releases/latest)** in `generic` variant.
+- Extract the archive into new location.
+- **[Econsys konfigurieren](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE)**.
+- Starte Econsys entweder mit einem Hilfsskript oder führe `dotnet /pfad/zu/ArchiSteamFarm.dll` aus Ihrer Lieblingsshell heraus manuell aus.
+
+Helper scripts (such as `ArchiSteamFarm.cmd` for Windows and `ArchiSteamFarm.sh` for Linux/OS X) are located next to `ArchiSteamFarm.dll` binary - those are included in `generic` variant only. Sie können diese verwenden, wenn Sie den Befehl `dotnet` nicht manuell ausführen möchten. Obviously helper scripts won't work if you didn't install .NET SDK and you don't have `dotnet` executable available in your `PATH`. Hilfsskripte sind völlig optional verwendbar, Sie können jederzeit `dotnet /pfad/zu/ArchiSteamFarm.dll` manuell eingeben.

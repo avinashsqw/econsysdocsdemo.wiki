@@ -1,1 +1,13 @@
-Welcome to the econsysdocsdemo wiki!
+# Home
+
+Welcome to Econsys wiki. Wiki is an online help that covers many different subjects such as frequently asked questions, possible issues, usage, setting up, and many more. This is what you should follow if you want to learn how Econsys works, especially how to install, configure, and use it.
+
+You can change wiki language by adding `-locale` string to any visited page. For example, instead of visiting **[Home](https://github.com/avinashsqw/econsysdocsdemo/wiki/Home)**, you can visit **[Home-ru-RU](https://github.com/avinashsqw/econsysdocsdemo/wiki/Home-ru-RU)** that contains home page translated into Russian (if available). Languages that are localized by our community in 90% or more will also be available on our wiki sidebar (on the right) for easy access.
+
+All wiki pages always apply to **[latest Econsys release](https://github.com/avinashsqw/econsysdocsdemo/releases)** only, unless stated otherwise (like "V2"). If you'd like to see a wiki page in given fixed point of time (for example for a bit older Econsys release), use **[revisions](https://github.com/avinashsqw/econsysdocsdemo/wiki/_history)** that are available on top of each page and pick a date that is appropriate for the date of your Econsys release. We keep all pages available for current, as well as previous major Econsys version.
+
+If you're a new user, we recommend starting with **[setting up](https://github.com/avinashsqw/econsysdocsdemo/wiki/Setting-up)** guide. You can find all other relevant wiki pages on our sidebar, on the right side of the screen. We suggest to start from the top, although feel free to read anything that seems remotely interesting to you, there are no limits on Econsys knowledge.
+
+If you need further help, please check out our **[support channels](https://github.com/avinashsqw/econsysdocsdemo/blob/main/.github/SUPPORT.md)**, which you can use for all the questions and technical difficulties.
+
+GitHub **[issues](https://github.com/avinashsqw/econsysdocsdemo/issues)** page is being used for Econsys development, especially in regards to bugs and enhancements. We have a very strict policy regarding that, as GitHub is **not** a general support channel, it's dedicated exclusively to Econsys development and we're not answering common Econsys matters there, as we have appropriate **[support channels](https://github.com/avinashsqw/econsysdocsdemo/blob/main/.github/SUPPORT.md)** for that. If you're not sure whether your matter relates to Econsys development or not, we recommend to use a support channel instead. Invalid GitHub issues will be closed immediately and won't be answered.

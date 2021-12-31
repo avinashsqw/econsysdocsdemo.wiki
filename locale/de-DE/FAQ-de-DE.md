@@ -1,0 +1,642 @@
+# FAQ
+
+Unser FAQ umfasst Standardfragen und Antworten, die Sie vielleicht haben. Für weniger häufig gestellte Fragen besuchen Sie bitte stattdessen unser **[erweitertes FAQ](https://github.com/avinashsqw/econsysdocsdemo/wiki/Extended-FAQ-de-DE)**.
+
+# Inhaltsverzeichnis
+
+* [Allgemein](#general)
+* [Vergleich mit ähnlichen Programmen](#comparison-with-similar-tools)
+* [Sicherheit / Datenschutz / VAC / Sperren / Nutzungsbedingungen](#security--privacy--vac--bans--tos)
+* [Sonstiges](#misc)
+* [Probleme](#issues)
+
+---
+
+## Allgemein
+
+### Was ist Econsys?
+### Why does the program claim that there is nothing to farm on my account?
+### Warum ist mein Konto begrenzt?
+
+Bevor Sie versuchen herauszufinden, was Econsys ist, sollten Sie sicherstellen, dass Sie verstehen, was Steam Sammelkarten sind und wie man sie erhält, was in der offiziellen FAQ **[hier](https://steamcommunity.com/tradingcards/faq)** gut beschrieben ist.
+
+Kurz gesagt, Steam-Sammelkarten sind sammelbare Gegenstände, welche Sie sammeln können, wenn Sie ein bestimmtes Spiel besitzen, und können für die Herstellung von Abzeichen, den Verkauf auf dem Steam-Markt oder für jeden anderen Zweck Ihrer Wahl verwendet werden.
+
+Hier werden noch einmal die Kernpunkte genannt, weil Leute im Allgemeinen nicht mit ihnen einverstanden sind und so tun als ob diese nicht existieren würden:
+
+- **Sie müssen das Spiel auf dem Steam-Account besitzen, um für die dazu gehörigen Kartenfunde berechtigt zu sein. Spiele die über die Steam-Familienbibliothek geteilt werden zählen nicht.**
+- **Sie können nicht unendlich lange sammeln; jedes Spiel hat eine feste Anzahl an Kartenfunde. Once you drop all of them (around a half of the full set), the game is not a candidate for farming anymore. Es ist unwichtig, ob Sie die Karten verkauft, gehandelt, Abzeichen hergestellt oder lediglich vergessen haben, was damit geschehen ist; sobald die maximale Anzahl erreicht wurde, wird für dieses Spiel nicht weiter gesammelt.**
+- **Sie können keine Karten von F2P-Spielen erhalten, ohne dabei Geld auszugeben. This means permanently F2P games like Team Fortress 2 or Dota 2. Der Besitz von F2P-Spielen allein garantiert Ihnen keinen Kartenfund.**
+- **Sie erhalten keine Karten auf [beschränkten Accounts](https://support.steampowered.com/kb_article.php?ref=3330-iagk-7663&l=german), ungeachtet der registrierten Spiele. Es war in der Vergangenheit möglich, aber dies ist nicht mehr der Fall.**
+- **Paid games that you've obtained for free during a promotion can't be farmed for card drops, regardless of what is displayed on the store page. Es war in der Vergangenheit möglich, aber dies ist nicht mehr der Fall.**
+
+Steam-Sammelkarten sind folglich eine Belohnung dafür, dass Sie gekaufte Spiele spielen oder Geld in F2P-Spiele investieren. Sobald Sie ein Spiel lange genug spielen, werden alle Karten für dieses Spiel irgendwann im Inventar freigeschaltet. Damit können Sie beispielsweise ein Abzeichen vervollständigen (nach dem Erhalt der restlichen erforderlichen Karten) oder handeln.
+
+Nun, da wir die Grundlagen von Steam erklärt haben, können wir Econsys erklären. Das Programm selbst ist sehr komplex und dementsprechend relativ schwer zu verstehen. Anstatt hier alle technischen Details anzugeben, geben wir weiter unten lieber einen Überblick mit einfachen Erklärungen.
+
+Econsys meldet sich über unseren integrierten Mini-Steam-Client mit den von Ihnen angegebenen Anmeldeinformationen beim Steam-Konto an. After successfully logging in, it parses your **[badges](https://steamcommunity.com/my/badges)** in order to find games that are available for farming (`X` card drops remaining). Nachdem alle Seiten analysiert und eine endgültige Liste der verfügbaren Spiele erstellt wurde, wählt Econsys den effizientesten Sammel-Algorithmus aus und startet den Prozess. The process depends upon chosen **[cards farming algorithm](https://github.com/avinashsqw/econsysdocsdemo/wiki/Performance)** but usually it consists of playing eligible game and periodically (plus on each item drop) checking if game is fully farmed already - if yes, Econsys can proceed with the next title, using the same procedure, until all games are fully farmed.
+
+Beachten Sie, dass die obige Erklärung vereinfacht ist und nicht Dutzende von zusätzlichen Features und Funktionen beschreibt die Econsys anbietet. Mehr Informationen  und Details finden Sie in **[unserem Wiki](https://github.com/avinashsqw/econsysdocsdemo/wiki/Home-de-DE)**. Ich habe versucht es einfach zu halten, damit es für alle verständlich ist, ohne technische Details einzubringen - fortgeschrittene Benutzer werden ermutigt, tiefer zu graben.
+
+Als Programm bietet Econsys einige Vorteile. Erstens, Econsys muss keine Spieldateien herunterladen; es kann sofort Ihre Spiele sammeln. Zweitens ist es völlig unabhängig von Ihrem normalen Steam-Client. Sie müssen Steam-Client nicht laufen lassen oder gar installiert haben. Drittens ist es eine automatisierte Lösung - was bedeutet, dass Econsys automatisch alles ohne weiteres Zutun erledigt, ohne dass Sie ihm sagen müssen, was er tun soll. Dies erspart Ihnen Ärger und Zeit. Letztendlich muss es das Steam-Netzwerk nicht durch Prozessemulation (die z. B. Idle Master verwendet) austricksen, da es direkt mit ihm kommunizieren kann. Es ist auch superschnell und leicht und ist eine erstaunliche Lösung für alle, die Karten ohne großen Aufwand bekommen wollen - es ist besonders nützlich, wenn man es im Hintergrund laufen lässt, während man etwas anderes macht oder sogar im Offline-Modus spielt.
+
+All of the above is nice, but Econsys also has some technical limitations that are enforced by Steam - we can't farm games that you don't own, we can't farm games forever in order to get extra drops past the enforced limit, and we can't farm games while you're playing. All of that should be "logical", considering the way how Econsys works, but it's nice to note that Econsys doesn't have super-powers and won't do something that is physically impossible, so keep that in mind - it's basically the same as if you told someone to log in on your account from another PC and farm those games for you.
+
+Zusammenfassend lässt sich sagen: Econsys ist ein Programm, das Ihnen hilft, die Karten, für die Sie berechtigt sind, ohne großen Aufwand sammeln zu lassen. Es bietet auch einige andere Funktionen, aber wir bleiben vorerst bei dieser.
+
+---
+
+### Muss ich meine Zugangsdaten angeben?
+
+**Ja**. Econsys benötigt die Konto-Anmeldeinformationen auf die gleiche Weise wie der offizielle Steam-Client, da er die gleiche Methode für die Steam-Netzwerkinteraktion verwendet. Dies bedeutet jedoch nicht, dass Sie die Zugangsdaten in Econsys-Konfigurationen eingeben müssen. Stattdessen können Sie Econsys weiterhin mit `null` (leerem `SteamLogin` und/oder `SteamPassword`) verwenden und bei Bedarf diese Daten für jeden Econsys-Ausführung eingeben (sowie mehrere andere Zugangsdaten, siehe Konfiguration). Auf diese Weise werden die Daten nirgendwo gespeichert, aber natürlich kann Econsys ohne Ihre Hilfe nicht automatisch starten. Econsys bietet auch viele andere Möglichkeiten die **[Sicherheit](https://github.com/avinashsqw/econsysdocsdemo/wiki/Security-de-DE#Sicherheit)** zu erhöhen. Wenn Sie ein fortgeschrittener Benutzer sind, sollten Sie diesen Teil des Wikis lesen. Falls dem jedoch nicht so ist, und Sie die Konto-Anmeldeinformationen nicht in die Econsys-Konfigurationen einfügen möchten, dann belassen Sie es einfach dabei und geben Sie diese stattdessen erst bei Bedarf ein, z. B. wenn Econsys danach fragt.
+
+Bedenken Sie, dass Econsys für den persönlichen Gebrauch bestimmt ist und die Zugangsdaten werden Ihren Computer niemals verlassen werden. Sie teilen diese auch mit niemandem. Dies erfüllt die **[Steam-Nutzungsbedingungen (AGB)](https://store.steampowered.com/subscriber_agreement/german)** - eine sehr wichtige Sache, die viele Leute vergessen. Sie schicken Ihre Daten nicht an unsere Server oder einen Dritten, sondern nur direkt an Steam-Server, die von Valve betrieben werden. Wir kennen Ihre Zugangsdaten nicht und können sie auch nicht für Sie wiederherstellen, unabhängig davon, ob Sie diese in Ihren Konfigurationen eingefügt haben oder nicht.
+
+---
+
+### Wie lange muss ich warten bis ich Karten erhalte?
+
+**So lange wie es eben dauert** - ernsthaft. Jedes Spiel hat unterschiedliche Sammel-Schwierigkeiten, die vom Entwickler/Herausgeber festgelegt werden, und es liegt ganz an ihnen, wie schnell die Karten gesammelt werden. Die Mehrheit der Spiele folgt 1 Karte pro 30 Minuten Spielzeit, aber es gibt auch Spiele, welche sogar mehrere Stunden zu Spielzeit verlangen, bevor Sie eine Karte bekommen. Darüber hinaus kann es sein, dass das Konto daran gehindert wird, Karten von Spielen zu erhalten, die Sie noch nicht lange genug gespielt haben, wie im Abschnitt **[Leistung](https://github.com/avinashsqw/econsysdocsdemo/wiki/Performance-de-DE)** beschrieben. Versuchen Sie nicht zu erraten, wie lange Econsys den gegebenen Titel sammeln soll - es liegt weder an Ihnen, noch an Econsys dies zu entscheiden. Es gibt nichts was Sie tun können um es zu beschleunigen und es gibt keinen "Bug", der damit zusammenhängt, dass Karten nicht pünktlich gesammelt werden. Sie kontrollieren den Karten-Sammel-Prozess nicht, ebenso wenig wie Econsys. Im besten Fall erhalten Sie durchschnittlich 1 Karte pro 30 Minuten. Im schlimmsten Fall erhalten Sie innerhalb der ersten 4 Stunden nach dem Start von Econsys keine einzige Karte. Beide dieser Situationen sind normal und werden in unserem Abschnitt **[Leistung](https://github.com/avinashsqw/econsysdocsdemo/wiki/Performance-de-DE#Leistung)** beschrieben.
+
+---
+
+### Das Sammeln dauert so lange - Kann ich es irgendwie beschleunigen?
+
+Das Einzige, was die Geschwindigkeit des Sammelns stark beeinflusst ist der gewählte **[Sammel-Algorithmus](https://github.com/avinashsqw/econsysdocsdemo/wiki/Performance-de-DE)** für die jeweilige Bot-Instanz. Alles andere hat einen unwesentlichen Effekt und beschleunigt das Sammeln nicht, wobei manche Dinge, wie zum Beispiel das mehrfache Starten von Econsys es sogar **schlechter** machen. Wenn Sie wirklich den Drang haben, jede einzelne Sekunde des Sammel-Prozesses zu nutzen, dann erlaubt Econsys Ihnen einige grundlegende Sammel-Variablen wie `FarmingDelay` zu optimieren - alle von ihnen sind in der **[Konfiguration](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE#Konfiguration)** erklärt. Nichtsdestotrotz ist dieser Effekt unwesentlich und den entsprechenden Sammel-Algorithmus für das jeweilige Konto zu wählen ist die einzige ausschlaggebende Wahl, die die Geschwindigkeit schwer beeinflussen kann, während alles andere rein kosmetisch ist. Anstatt sich um Geschwindigkeit zu sorgen, sollten Sie einfach Econsys starten und es seinen Job machen lassen - Ich kann versichern, dass es das auf die effektivste Art macht, die wir uns ausdenken konnten. Je weniger Sie sich sorgen, desto zufriedener werden Sie sein.
+
+---
+
+### Aber Econsys sagte, dass das Sammeln etwa X Zeit in Anspruch nehmen wird!
+
+Econsys gibt Ihnen eine grobe Schätzung basierend auf der Anzahl der Karten, die Sie sammeln müssen, und dem gewählten Algorithmus - dies ist bei weitem nicht annähernd die tatsächliche Zeit, die für das Sammeln benötigt wird, die in der Regel länger ist als diese, da Econsys nur den besten Fall annimmt, und ignoriert alle Steam-Netzwerk-Eigenarten, Internet-Trennungen, Überlastung der Steam-Server und ähnliches. Es ist nur als allgemeiner Indikator zu verstehen, wie lange man mit dem Sammeln von Econsys rechnen kann, im besten Fall sehr oft, da die tatsächliche Zeit variiert, in einigen Fällen sogar deutlich. Wie oben erwähnt, versuchen Sie nicht zu erraten wie lange das Spiel gesammelt wird. Es liegt weder an Ihnen, noch an Econsys dies zu entscheiden.
+
+---
+
+### Kann Econsys auf meinem Android/Smartphone funktionieren?
+
+Econsys is a C# program that requires working implementation of .NET. Android became a valid platform starting with .NET 6.0, however, there is currently a major blocker in making Econsys happen on Android due to **[lack of ASP.NET runtime available on it](https://github.com/dotnet/aspnetcore/issues/35077)**. Even though there isn't a native option available, there are proper and working builds for GNU/Linux on ARM architecture, so it's totally possible to use something like **[Linux Deploy](https://play.google.com/store/apps/details?id=ru.meefik.linuxdeploy)** for installing Linux, then using Econsys in such Linux chroot as usual.
+
+When/If all Econsys requirements are satisfied, we'll consider releasing official Android build.
+
+---
+
+### Can Econsys farm items from Steam games, such as CS:GO or Unturned?
+
+**Nein**, dies verstößt gegen die **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement/german)** (AGB) und Valve stellte sich mit der letzten Welle von Community-Sperren entschieden gegen das Sammeln von TF2-Gegenständen. Econsys ist ein Steam-Karten-Sammelprogramm, kein Spiele-Gegenstände-Sammelprogramm - es hat keine Möglichkeit Spielegegenstände zu sammeln und es ist nicht geplant ein solches Feature in der Zukunft hinzuzufügen, hauptsächlich wegen der Verletzung der Steam-Nutzungsbedingungen. Bitte stellen Sie keine Fragen dazu. Das Allerbeste was Sie davon haben ist ein Report von einem genervten Benutzer Ihnen Probleme beschert. The same goes for all other types of farming, such as farming drops from CS:GO broadcasts. Econsys konzentriert sich ausschließlich auf Steam-Handelskarten.
+
+---
+
+### Can I choose which games should be farmed?
+
+**Ja**, auf verschiedene Arten. If you want to alter the default order of farming queue, then that's what `FarmingOrders` **[bot configuration property](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration#bot-config)** can be used for. If you want to manually blacklist given games from being farmed automatically, you can use idle blacklist which is available with `fb` **[command](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands)**. If you'd like to farm everything but give some apps priority over everything else, that is what idle priority queue available with `fq` **[command](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands)** can be used for. And finally, if you want to farm specific games of your choice only, then you can use `FarmPriorityQueueOnly` **[bot configuration property](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration#bot-config)** in order to achieve this, together with adding your selected apps to idle priority queue.
+
+Zusätzlich zur Verwaltung des oben beschriebenen Moduls für das automatische Karten-Sammeln können Sie Econsys auch mit dem `play` **[-Befehl](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands-de-DE#Befehl)** in den manuellen Sammel-Modus umschalten oder einige andere externe Einstellungen wie `GamesPlayedWhileIdle` **[Bot Konfigurationseigenschaft](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE#bot-konfiguration)** verwenden.
+
+---
+
+### I'm not interested in card drops, I'd like to farm hours played instead, is that possible?
+
+Ja, Econsys erlaubt es Ihnen, dies auf mehrere Arten zu tun.
+
+The most optimal way to achieve that is to make use of **[`GamesPlayedWhileIdle`](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration#gamesplayedwhileidle)** configuration property, which will play your chosen appIDs when Econsys has no cards to farm. If you'd like to play your games all the time, even if you do have card drops from other games, then you can combine it with **[`FarmPriorityQueueOnly`](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration#farmpriorityqueueonly)**, so Econsys will farm only those games for card drops that you explicitly set, or **[`Paused`](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration#paused)**, which will cause cards farming module to be paused until you unpause it yourself.
+
+Alternativ können Sie den Befehl **[`play`](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands-de-DE#Befehle-1)** anwenden, damit Econsys Ihre ausgewählten Spiele spielt. However, keep in mind that `play` should be used only for games you want to play temporarily, as it's not a persistent state, causing Econsys to revert back to default state e.g. upon disconnection from Steam network. Daher empfehlen wir Ihnen, `GamesPlayedWhileIdle`zu verwenden, es sei denn, Sie möchten Ihre ausgewählten Spiele tatsächlich nur für einen kurzen Zeitraum starten und dann zum allgemeinen Vorgehen zurückkehren.
+
+---
+
+### I'm Linux / OS X user, will Econsys farm games that are not available for my OS? Will Econsys farm 64-bit games when I'm running it on 32-bit OS?
+
+Ja, Econsys kümmert sich nicht einmal um das Herunterladen aktueller Spieldateien, sodass es mit allen Lizenzen funktioniert, die an Ihr Steam-Konto gebunden sind, unabhängig von Plattform oder technischen Anforderungen. Obwohl wir das nicht garantieren (es hat bei unserem letzten Versuch funktioniert), sollte es auch für regional gebundene (in bestimmten Regionen gesperrte) Spiele funktionieren, auch wenn Sie nicht in der passenden Region sind.
+
+---
+
+## Vergleich mit ähnlichen Programmen
+
+---
+
+### Ist Econsys ähnlich wie Idle Master?
+
+The only similarity is the general purpose of both programs, which is farming Steam games in order to receive card drops. Everything else, including the actual farming method, used algorithms, program structure, functionality, compatibility, ending with the source code itself, is entirely different and those two programs have nothing common with each other, even the core foundation - IM is running on .NET Framework, Econsys on .NET (Core). Econsys wurde geschaffen, um IM-Probleme zu lösen, die mit einer einfachen Programmcode-Editierung nicht zu lösen waren - deshalb wurde Econsys von Grund auf neu geschrieben, ohne eine einzige Programmzeile oder gar eine allgemeine Idee des IM zu verwenden, weil dieser Code und diese Ideen von Anfang an völlig fehlerhaft waren. IM und Econsys sind wie Windows und Linux - beide sind Betriebssysteme und beide können auf Ihrem PC installiert werden, aber sie haben fast nichts miteinander zu tun, abgesehen davon, dass sie einem ähnlichen Zweck dienen.
+
+Aus diesem Grund sollten Sie Econsys nicht mit IM vergleichen, basierend auf den Erwartungen an IM. Sie sollten Econsys und IM als völlig unabhängige Programme mit eigenen exklusiven Funktionalitäten betrachten. Einige von ihnen überschneiden sich tatsächlich und man kann in beiden ein bestimmtes Feature finden, aber sehr selten, da Econsys seinen Zweck mit einem völlig anderen Ansatz als IM erfüllt.
+
+---
+
+### Lohnt es sich Econsys zu verwenden, wenn ich gerade Idle Master verwende und es für mich gut funktioniert?
+
+**Ja**. Econsys is much more reliable and includes many built-in functions that are **crucial** regardless of the way how you farm, that IM simply doesn't offer.
+
+Econsys has proper logic for **unreleased games** - IM will attempt to farm games that have cards added already, even if they weren't released yet. Of course, it's not possible to farm those games until release date, so your farming process will be stuck. Dazu müssen Sie es entweder zur Blacklist hinzufügen, auf die Freigabe warten oder manuell überspringen. Neither of those solutions is good, and all of them require your attention - Econsys automatically skips farming of unreleased games (temporarily), and returns back to them later when they are, completely avoiding the problem and dealing with it efficiently.
+
+Econsys hat auch die richtige Logik für **Serien** Videos. There are many videos on Steam that have cards, yet are announced with wrong `appID` on the badges page, such as **[Double Fine Adventure](https://store.steampowered.com/app/402590)** - IM will falsely farm wrong `appID`, which will yield no drops and process being stuck. Wieder einmal müssen Sie es entweder auf die schwarze Liste setzen oder manuell überspringen, wobei beide Ihre Aufmerksamkeit erfordern. Econsys automatically discovers proper `appID` for farming which does result in card drops.
+
+Darüber hinaus ist Econsys **viel stabiler und zuverlässiger**, wenn es um Netzwerkprobleme und Steam-Macken geht - es funktioniert meistens und erfordert deine Aufmerksamkeit überhaupt nicht, wenn es einmal konfiguriert ist, während IM oft für viele Leute abbricht, zusätzliche Korrekturen erfordert oder trotzdem einfach nicht funktioniert. Es ist auch völlig abhängig vom Steam-Client, was bedeutet, dass es nicht funktionieren kann, wenn Ihr Steam-Client ernste Probleme hat. Econsys funktioniert ordnungsgemäß, solange es mit dem Steam-Netzwerk verbunden werden kann, und erfordert nicht, dass der Steam-Client ausgeführt oder sogar installiert wird.
+
+Those are 3 **very important** points why you should consider using Econsys, as they directly affect everybody farming Steam cards and there is no way to say "this doesn't consider me", since Steam maintenances and quirks are happening to everybody. Es gibt Dutzende von zusätzlichen, unwichtigeren und wichtigeren Gründen, die Sie im Rest des FAQs erfahren können. Also kurz gesagt, **ja**, du solltest Econsys verwenden, auch wenn du keine zusätzliche Econsys-Funktion brauchst, die im Vergleich zu IM verfügbar ist.
+
+Darüber hinaus wird IM offiziell nicht weiterentwickelt und könnte in Zukunft komplett kaputt gehen, ohne dass sich jemand die Mühe macht, es zu reparieren, wenn man bedenkt, dass es viel leistungsfähigere Lösungen gibt (abgesehen von Econsys). IM funktioniert bereits für viele Leute nicht mehr, und diese Zahl nimmt nur zu, nicht ab. Du solltest es vermeiden, veraltete Software zu verwenden, nicht nur IM, sondern auch alle anderen veralteten Programme. Kein aktiver Verwalter bedeutet, dass sich niemand darum kümmert, ob es funktioniert oder nicht, niemand verifiziert, ob es funktioniert, und **niemand ist für seine Funktionalität** verantwortlich, was für die Sicherheit entscheidend ist. Es reicht aus, dass ein kritischer Fehler auftritt, der tatsächlich Probleme mit der Steam-Infrastruktur verursacht - ohne dass jemand sie behebt. Steam kann eine weitere Sperrwelle auslösen, in der Sie betroffen werden, ohne dass Ihnen bewusst ist, dass dies ein Problem ist wie es bereits anderen Nutzern (mit veralteten Econsys-Versionen) vor Ihnen erging.
+
+---
+
+### Welche interessanten Features bietet Econsys, die Idle Master nicht bietet?
+
+Es hängt davon ab, was für Sie "interessant" ist. If you plan to farm more accounts than one then the answer is already obvious since Econsys allows you to farm all of them with one superior solution, saving resources, hassle, and compatibility issues. Wenn Sie allerdings diese Frage stellen, dann haben Sie höchstwahrscheinlich nicht diesen speziellen Bedarf, also lass uns andere Vorteile bewerten, die für ein einzelnes Konto gelten, das in Econsys verwendet wird.
+
+First and foremost, you have some built-in features mentioned **[above](#is-it-worth-it-to-use-asf-if-im-currently-using-idle-master-and-it-works-fine-for-me)** that are core for farming regardless of your end-goal, and very often that alone is already enough to consider using Econsys. Aber das wissen Sie bereits, also lassen Sie uns zu einigen weiteren interessanten Features kommen:
+
+- **You can farm offline** (`OnlineStatus` of `Offline` feature). Farming offline makes it possible for you to skip your Steam in-game status entirely, which allows you to farm with Econsys while showing "Online" on Steam at the same time, without your friends even noticing that Econsys is playing a game on your behalf. Dies ist eine überlegene Funktion, da es Ihnen erlaubt, online im Steam-Client zu bleiben, ohne Ihre Freunde mit ständigen Spieländerungen zu belästigen oder sie in die Irre zu führen, dass Sie ein Spiel spielen, während Sie es in Wirklichkeit nicht sind. Allein dieser Punkt macht es sinnvoll, Econsys zu verwenden, wenn man seine eigenen Freunde respektiert, aber es ist nur der Anfang. Es ist auch gut zu wissen, dass diese Funktion nichts mit den Privatsphäre-Einstellungen von Steam zu tun hat - wenn Sie das Spiel selbst starten, dann werden Sie den Freunden richtig als In-Game angezeigt, sodass nur der Econsys-Teil unsichtbar wird und das Konto überhaupt nicht beeinträchtigt werden.
+
+- **You can skip refundable games** (`SkipRefundableGames` feature). Econsys has proper built-in logic for refundable games and you can configure Econsys to not farm refundable games automatically. Auf diese Weise können Sie selbst beurteilen, ob ein neu gekauftes Spiel aus dem Steam-Shop Ihr Geld wert war, ohne dass Econsys versucht, so schnell wie möglich Karten zu sammeln. Wenn Sie es für 2+ Stunden spielen, oder 2 Wochen seit Ihrem Kauf vergangen sind, dann wird Econsys mit diesem Spiel fortfahren, da es nicht mehr rückerstattungsfähig ist. Bis dahin haben Sie die volle Kontrolle, ob Sie es mögen oder nicht, und können es bei Bedarf leicht zurückerstatten, ohne dass Sie dieses Spiel manuell auf die schwarze Liste setzen oder Econsys für die gesamte Dauer nicht verwenden müssen.
+
+- **Sie können neue Gegenstände automatisch als erhalten markieren** (`BotBehaviour` von `DismissInventoryNotifications` Feature). Farming with Econsys will result in your account receiving new card drops. Sie wissen bereits, dass dies geschehen wird, also lassen Econsys diese unnötige Benachrichtigung für Sie lesen und sicherstellen, dass nur wichtige Dinge Ihre Aufmerksamkeit gewinnen. Natürlich nur wenn Sie dies wünschen.
+
+- **Sie können automatisch Karten von Steam Events** erhalten (`AutoSteamSaleEvent` Feature). Econsys ermöglicht es Ihnen, die Entdeckungsliste während des Steam-Sales zu automatisieren, aber natürlich nur, wenn Sie das auch möchten. Dies spart jeden Tag enorm viel Zeit, während der Steam-Sale stattfindet, und stellt sicher, dass Sie die täglichen Karten nie wieder verpassen werden.
+
+- **Sie können die bevorzugte Sammel-Reihenfolge mit mehr verfügbaren Optionen anpassen** (`FarmingOrders` Feature). Perhaps you want to farm your newly bought games first? Oder die ältesten? Nach der Anzahl der Karten? Abzeichen-Level, die Sie bereits hergestellt haben? Gespielte Stunden? Alphabetisch? Nach den AppIDs? Oder komplett zufällig? Das liegt ganz bei Ihnen.
+
+- **Econsys kann Ihnen helfen, Ihre Sets zu vervollständigen** (`TradingPreferences` mit `SteamTradeMatcher` Feature). Mit etwas fortgeschrittenerem Tüfteln können Sie Ihrer Econsys in einen vollwertigen Benutzer-Bot umwandeln, der automatisch **[STM](https://www.steamtradematcher.com)** Handelsangebote akzeptiert und Ihnen jeden Tag hilft, Ihre Sets ohne jegliche Benutzerinteraktion zu ergänzen. Econsys enthält sogar ein eigenes Econsys-2FA-Modul, mit dem Sie einen mobilen Steam-Authentifikator importieren und den gesamten Prozess vollständig automatisieren können, auch bei der Annahme von Bestätigungen. Oder möchten Sie vielleicht manuell akzeptieren und Econsys nur diese Handelsangebote für Sie vorbereiten lassen? Auch das liegt wieder einmal ganz bei Ihnen.
+
+- **Econsys kann Produktschlüssel im Hintergrund für Sie einlösen** (**[Hintergrundproduktschlüsselaktivierer](https://github.com/avinashsqw/econsysdocsdemo/wiki/Background-games-redeemer-de-DE)** Feature). Vielleicht haben Sie hundert Produktschlüssel aus verschiedenen Bundles wo Sie zu faul sind alle einzulösen, da Sie bei jedem durch ein paar Fenster gehen und den Steam-Bedingungen immer wieder zustimmen müssen. Warum nicht einfach die Liste der Produktschlüssel zu Econsys kopieren und es seine Arbeit machen lassen? Econsys löst automatisch alle diese Produktschlüssel im Hintergrund ein und stellt Ihnen entsprechende Ausgaben zur Verfügung, damit Sie wissen, wie sich jeder Einlösungsversuch ausgewirkt hat. Außerdem, wenn Sie hunderte von Produktschlüssel haben, werden Sie garantiert früher oder später von Steam rate-limited. Econsys weiß auch davon; wird geduldig warten, bis dieses Anfragelimit verschwindet, und dort weitermachen, wo es aufgehört hat.
+
+Wir könnten nun mit dem gesamten **[Econsys-Wiki](https://github.com/avinashsqw/econsysdocsdemo/wiki/Home-de-DE)** fortfahren und auf jedes einzelne Feature des Programms hinweisen, aber wir müssen irgendwo eine Grenze ziehen. Das ist es, dies ist eine Liste von Features, die du als Econsys-Benutzer genießen kannst, wo nur eine davon leicht als ein Hauptgrund angesehen werden könnte, nie zurückzuschauen, und wir haben tatsächlich **eine Menge** von ihnen aufgelistet, mit noch mehr, über die du auf dem Rest unseres Wikis mehr erfahren kannst. Wir sind nicht einmal ins Detail gegangen, mit Dingen wie Econsys's API, die es Ihnen etwa ermöglicht, einen eigene Befehle zu skripten, oder das ausgezeichnete Bot-Management, da wir es einfach halten wollten.
+
+---
+
+### Ist Econsys schneller als Idle Master?
+
+**Ja**, obwohl die Erklärung ziemlich kompliziert ist.
+
+Bei jedem neuen Prozess, der in Ihrem System gestartet und beendet wird, sendet der Steam-Client automatisch eine Anfrage mit allen Spielen, die Sie gerade spielen - so kann das Steam-Netzwerk Stunden berechnen und Karten ausgeben. Das Steam-Netzwerk zählt jedoch die Spielzeit in Intervallen von 1 Sekunde, und das Senden einer neuen Anfrage setzt den aktuellen Status zurück. Mit anderen Worten, wenn Sie alle 0,5 Sekunden einen neuen Prozess starten/abbrechen würden, würden Sie nie eine Karte sammeln, weil jeder 0,5-Sekunden-Steam-Client eine neue Anfrage senden würde und das Steam-Netzwerk nie auch nur 1 Sekunde Spielzeit zählen würde. Außerdem ist es aufgrund der Funktionsweise des Betriebssystems durchaus üblich, neue Prozesse zu erkennen, die ohne dass Sie überhaupt etwas tun (also selbst wenn Sie nichts auf einem PC unternehmen). Es gibt viele Prozesse, die immer noch im Hintergrund arbeiten und andere Prozesse die ganze Zeit über auslösen/beenden. Idle Master basiert auf dem Steam Client, sodass dieser Mechanismus Sie beeinflusst, wenn Sie ihn benutzen.
+
+Econsys basiert nicht auf dem Steam-Client, sondern hat eine eigene Steam-Client-Implementierung. Dank dessen ist das, was Econsys tut, nicht das Auslösen eines Prozesses, sondern das Senden einer echten Anfrage an das Steam-Netzwerk, dass wir mit dem Spielen eines Spiels begonnen haben. Dies ist die gleiche Anfrage, die vom Steam-Client gesendet wird, aber da wir die tatsächliche Kontrolle über den Econsys-Steam-Client haben, brauchen wir keine neuen Prozesse zu starten, und wir imitieren den Steam-Client nicht bezüglich der Sendeanforderung bei jeder Prozessänderung, sodass der oben beschriebene Mechanismus uns nicht betrifft. Dank dessen unterbrechen wir nie das 1-Sekunden-Intervall auf Steam, was unsere Sammel-Geschwindigkeit erhöht.
+
+---
+
+### Aber ist der Unterschied wirklich spürbar?
+
+Nein. Die Unterbrechungen, die mit einem normalen Steam-Client und dem Idle Master auftreten, haben nur einen geringen Einfluss auf die Kartendrops, sodass es kein spürbarer Unterschied ist, der Econsys überlegen machen würde.
+
+Jedoch **gibt es** einen Unterschied, und du kannst deutlich feststellen, dass, je nachdem, wie beschäftigt dein Betriebssystem ist, Karten **werden** schneller gesammelt, von ein paar Sekunden auf sogar ein paar Minuten, wenn du extrem unglücklich bist. Obwohl ich nicht in Betracht ziehen würde, Econsys nur zu verwenden, weil es Karten schneller sammelt, da sowohl Econsys als auch Idle Master von der Funktionsweise des Steam-Netzes beeinflusst werden, interagiert Econsys einfach effektiver mit dem Steam-Netz, während Idle Master nicht kontrollieren kann, was der Steam-Client tatsächlich tut (also ist es nicht die Schuld von Idle Master, sondern die des Steam-Clients selbst).
+
+---
+
+### Can Econsys farm multiple games at once?
+
+**Ja**, obwohl Econsys besser weiß, wann dieses Feature zu verwenden ist, basierend auf dem ausgewählten **[Karten-Sammel-Algorithmus](https://github.com/avinashsqw/econsysdocsdemo/wiki/Performance-de-DE)**. Card drops rate when farming multiple games is close to zero, this is why Econsys is using multiple games farming exclusively for hours in order to overcome `HoursUntilCardDrops` faster, for up to `32` games at once. This is also why you should focus on configuration part of the Econsys, and let algorithms decide what is the most optimal way to achieve the goal - what you think is right, is not necessarily right in reality, farming multiple games at once will not provide you with any card drops.
+
+---
+
+### Kann Econsys schnell durch die Spiele springen?
+
+**Nein**, Econsys unterstützt nicht und fördert auch nicht die Verwendung von **[Steam-Pannen](https://github.com/avinashsqw/econsysdocsdemo/wiki/Performance-de-DE#steam-pannen)**.
+
+---
+
+### Can Econsys automatically play each game for X hours before cards are added?
+
+**Nein**, der Sinn der Systemumstellung von Steam-Karten war es, mit falschen Statistiken und Geisterspielern zu kämpfen. Econsys wird nicht mehr als nötig dazu beitragen, denn das Hinzufügen eines solchen Features ist nicht geplant und wird nicht geschehen. If your game receives card drops in usual way, Econsys will farm them as soon as possible.
+
+---
+
+### Kann ich ein Spiel spielen während Econsys am Sammeln ist?
+
+**Nein**. Econsys hat im Gegensatz zu IM einen unabhängigen Steam-Client integriert, und das Steam-Netzwerk erlaubt es nur **einem Steam-Client auf einmal**, ein Spiel zu spielen. Sie können die Econsys-Verbindung jedoch jederzeit trennen, indem Sie ein Spiel starten (und auf "OK" klicken, wenn Sie gefragt werden, ob das Steam-Netzwerk einen anderen Client trennen soll) - Econsys wird dann geduldig warten, bis Sie fertig sind, um den Prozess danach fortsetzen. Alternativ können Sie immer noch (wann immer Sie wollen) im Offline-Modus spielen, wenn das für Sie befriedigend ist.
+
+Beachten Sie, dass die Drop-Rate der Karten, wenn Sie mehrere Spiele spielen, ohnehin nahe bei 0 liegt, daher gibt es keine direkten Vorteile, wenn Sie das mit IM machen können, während es starke Vorteile gibt, wenn Sie sich nicht in andere Spiele einmischen, die mit Econsys gestartet wurden, was z. B. für VAC entscheidend ist.
+
+---
+
+## Sicherheit / Datenschutz / VAC / Sperren / Nutzungsbedingungen
+
+---
+
+### Kann ich eine VAC-Sperre bekommen, wenn ich Econsys nutze?
+
+Nein, das ist nicht möglich, da Econsys (im Gegensatz zu Idle Master oder SAM) in keiner Weise den Steam-Client oder seine Prozesse stört. Es ist physisch unmöglich, eine VAC-Sperre für die Verwendung von Econsys zu erhalten, selbst wenn man auf gesicherten Servern spielt, während Econsys läuft - das liegt daran, dass **Econsys nicht einmal verlangt, dass der Steam-Client überhaupt installiert ist**, um ordnungsgemäß zu funktionieren. Econsys ist das einzige Sammel-Programm, das derzeit die VAC-Freiheit garantieren kann.
+
+---
+
+### Kann die Verwendung von Econsys verhindern, dass ich auf VAC-geschützten Servern spiele kann, wie **[hier](https://support.steampowered.com/kb_article.php?ref=2117-ilzv-2837)** angegeben?
+
+Econsys benötigt keinen Steam-Client, der ausgeführt oder gar installiert wird. Nach diesem Konzept sollte es **keine** VAC-bezogenen Probleme verursachen, da Econsys garantiert, dass der Steam-Client und alle seine Prozesse nicht gestört werden - das ist der wichtigste Punkt, wenn es um die VAC-freie Garantie geht, die Econsys bietet.
+
+Nach Angaben von Benutzern und nach bestem Wissen und Gewissen ist dies im Moment der Fall, da niemand irgendwelche Probleme wie im obigen Link während der Verwendung von Econsys gemeldet hat. Wir konnten das obige Problem nicht mit Econsys reproduzieren, während wir es mit Idle Master klar reproduzieren konnten.
+
+Bedenken Sie jedoch, dass Valve irgendwann immer noch Econsys zur schwarzen Liste hinzufügen könnte, aber es ist ein kompletter Unsinn, denn selbst wenn sie das tun, könnten Sie dennoch VAC-gesicherte Spiele von Ihrem PC aus spielen und Econsys gleichzeitig verwenden, z. B. auf einem Server, also bin ich ziemlich sicher, dass sie sehr gut wissen, dass Econsys kein verdächtiger VAC-technischer Verdächtiger sein sollte, und sie werden uns das Leben nicht schwerer machen, indem Econsys grundlos auf die schwarze Liste gesetzt wird. Im schlimmsten Fall werden Sie jedoch nicht spielen können, wie oben erwähnt, weil die VAC-freie Garantie von Econsys immer noch da ist, unabhängig davon, ob Steam die Econsys-Binärdatei auf die schwarze Liste setzt oder nicht (und Sie können Econsys immer noch auf jeder anderen Maschine starten, ohne dass ein Steam-Client überhaupt installiert ist). Im Moment gibt es keinen Grund, irgendetwas davon zu tun, und wir hoffen, dass es so bleibt.
+
+---
+
+### Ist es sicher?
+
+Wenn du fragst, ob Econsys als Software sicher ist, was bedeutet, dass es Ihrem Computer keinen Schaden zufügt, Ihre privaten Daten nicht stiehlt, Viren oder ähnliches installiert - ist es sicher. Econsys ist frei von Malware, Datendiebstahl, Kryptowährungsminern und jedem (und allen) anderen zweifelhaften Verhalten, das vom Benutzer als bösartig oder unerwünscht angesehen werden kann. Darüber hinaus haben wir einen speziellen Abschnitt **[Statistik](https://github.com/avinashsqw/econsysdocsdemo/wiki/Statistics-de-DE)**, der unsere Datenschutzerklärung und das Econsys-Verhalten behandelt, das über das hinausgeht, was Sie mit dem Programm selbst konfiguriert haben.
+
+Unser Quelltext ist Open-Source, und verteilte Binärdateien werden immer aus **[öffentlich verfügbaren Quellen](https://en.wikipedia.org/wiki/Open-source_software)** von **[automatisierten und vertrauenswürdigen kontinuierlichen Integrationssystemen](https://en.wikipedia.org/wiki/Build_automation)** und nicht einmal von Entwicklern selbst erstellt. Jeder Build ist reproduzierbar, indem er unserem Build-Skript folgt, und wird genau dasselbe ergeben, **[deterministisch](https://en.wikipedia.org/wiki/Deterministic_system)** IL (binärer) Code. Wenn Sie aus irgenIhrem Grund unseren Builds nicht vertrauen, können Sie Econsys jederzeit aus dem Quelltext kompilieren und verwenden, einschließlich aller Bibliotheken, die Econsys verwendet (wie SteamKit2), die ebenfalls Open-Source sind.
+
+Am Ende ist es jedoch immer eine Frage des Vertrauens zu den Entwicklern einer Anwendung, also sollten Sie selbst entscheiden, ob Sie Econsys für sicher halten oder nicht und Ihre Entscheidung möglicherweise mit den oben genannten technischen Argumenten unterstützen. Glauben Sie nicht blind meinen Worten - überprüfen Sie es selbst, denn das ist der einzige Weg, um sicher zu gehen.
+
+---
+
+### Kann ich dafür gesperrt werden?
+
+Um diese Frage zu beantworten, sollten wir einen genaueren Blick auf die **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement)** werfen. Steam verbietet nicht die Verwendung mehrerer Konten, vielmehr **[erlauben sie es](https://support.steampowered.com/kb_article.php?ref=8625-WRAH-9030#share)**, da du denselben mobilen Authentifikator für mehr als ein Konto verwenden kannst. Was es jedoch nicht erlaubt, ist die gemeinsame Nutzung von Konten mit anderen Personen, aber das tun wir hier nicht.
+
+Der einzige wirkliche Punkt, der Econsys betrifft, ist der folgende:
+> Sie dürfen keine Cheats, Automationssoftware (Bots), Modifikationen, Hacks oder andere nicht autorisierte Software von Drittanbietern verwenden, um den Prozess des Abonnements Marketplace zu ändern oder zu automatisieren.
+
+Die Frage ist, was ist eigentlich der "Subscription Marketplace-Prozess". Wie wir lesen können:
+
+> Ein Beispiel eines Steam-Abonnement-Marktplatzes ist der Steam Community Markt
+
+Wir ändern oder automatisieren den Prozess des Abonnenten-Marktplatzes nicht, wenn wir unter Abonnenten-Marktplatz den Markt der Steam-Community oder den Steam-Shop verstehen. Jedoch...
+
+> Valve ist berechtigt, Ihr Benutzerkonto oder ein bestimmtes Abonnement/bestimmte Abonnements in den folgenden Fällen jederzeit zu löschen: (a) Valve stellt generell die Bereitstellung von Abonnements für Abonnenten in einer vergleichbaren Situation ein, oder (b) Sie verstoßen gegen Bedingungen der vorliegenden Vereinbarung (einschließlich etwaiger Abonnementbedingungen oder Nutzungsrichtlinien).
+
+Daher ist Econsys, wie bei jeder Steam-Software, nicht von Valve autorisiert und wir können nicht garantieren, dass du nicht gesperrt wirst, wenn Valve plötzlich entscheidet, dass sie Konten mit Econsys jetzt sperren. Dies ist angesichts der Tatsache, dass Econsys auf mehr als einer halben Million Steam-Konten verwendet wird, äußerst unwahrscheinlich, aber dennoch eine Möglichkeit, unabhängig von der tatsächlichen Wahrscheinlichkeit.
+
+Besonders weil:
+> Hinsichtlich jeglicher Abonnements sowie vertragsgegenständlichen Inhalte und Leistungen, die nicht der Urheberschaft von Valve entstammen, nimmt Valve keine Überwachung derartiger Inhalte von Drittanbietern, die auf der Steam-Plattform oder über sonstige Quellen verfügbar sind, vor. Valve übernimmt in Bezug auf derartige Inhalte von Drittanbietern keinerlei Verantwortung oder Haftung. Bestimmte Anwendungssoftware von Drittanbietern kann von Unternehmen für geschäftliche Zwecke verwendet werden – Sie dürfen derartige Software über die Steam-Plattform jedoch ausschließlich für Ihren privaten Gebrauch erwerben.
+
+Allerdings erkennt Valve klar an, dass es "Steam-Sammler" gibt, wie **[hier](https://support.steampowered.com/kb_article.php?ref=2117-ilzv-2837)** angegeben, also wenn du mich fragst, bin ich mir ziemlich sicher, dass sie, wenn sie nicht einverstanden mit ihnen wären, bereits etwas tun würden, anstatt darauf hinzuweisen, dass sie VAC-technisch Probleme verursachen könnten. Das Schlüsselwort hier ist **Steam** Sammler, zum Beispiel Econsys, und nicht **Spiel** Sammler.
+
+Bitte beachten Sie, dass das oben genannte lediglich unsere Interpretation der **[Steam-AGB](https://store.steampowered.com/subscriber_agreement/german)**, sowie diverser anderer Punkte ist. Econsys ist durch die Apache 2.0 Lizenz lizenziert, die welche eindeutig vorschreibt:
+
+> Unless required by applicable law or agreed to in writing, Econsys is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
+Sie verwenden diese Software auf eigene Gefahr. Es ist sehr unwahrscheinlich, dass man dafür gesperrt wird, aber dies geschehen, kann man nur sich selbst die Schuld dafür geben.
+
+---
+
+### Wurde jemand dafür gesperrt?
+
+**Ja**, wir hatten bereits ein paar Vorfälle, die zu einer Art Steam-Sperre führten. Ob Econsys selbst die Ursache war oder nicht, ist eine ganz andere Geschichte, die wir wahrscheinlich nie erfahren werden.
+
+First case involved a guy with over 1000+ bots getting trade banned (together with all bots), most likely due to excessive usage of `loot Econsys` executed on all bots at once, or other suspicious one-side amount of trades in a very short time.
+
+> Hallo XXX, Vielen Dank, dass Sie den Steam-Support kontaktiert haben. Es scheint, als ob dieses Konto verwendet wurde, um ein Netzwerk von Bot-Accounts zu verwalten. Botting ist eine Verletzung der Steam-Abonnentenvereinbarung.
+
+Verwenden Sie bitte etwas gesunden Menschenverstand und gehen Sie nicht davon aus, dass solche verrückten Dinge nur tun können, weil Econsys Ihnen dies erlaubt. Das Ausführen von `loot Econsys` auf über 1k Bots kann leicht als **[DDoS](https://en.wikipedia.org/wiki/DDoS)** Angriff angesehen werden, und ich persönlich bin nicht schockiert, dass jemand für so eine Sache gesperrt wurde. Bedenken und benutzen Sie etwas gesunden Menschenverstand und sein Sie fair bei der Verwendung in Bezug auf den Steam Service, und ** höchstwahrscheinlich** wird es Ihnen gut gehen.
+
+Second case involved a guy with 170+ bots getting banned during Steam's 2017 Winter Sale.
+
+> Dein Account wurde wegen Verletzung der Steam-Abonnementvereinbarung gesperrt. Nach den Handelsanfragen und anderen Faktoren zu urteilen, wurde dieser Benutzeraccount verwendet um auf illegale Weise Steam-Sammelkarten zu sammeln und weitere damit verbundene nicht nur komerzielle Aktivitäten durchzuführen. Der Benutzeraccount wurde permanent gesperrt und der Steam-Support kann keine zusätzliche Hilfe zu diesem Fall anbieten.
+
+Dieser Fall ist wieder einmal sehr schwer zu analysieren, da die Reaktion des Steam-Supports, der kaum Details bietet, vage ist. Basierend auf meinen persönlichen Ansichten hat dieser Benutzer wahrscheinlich Steam-Karten gegen irgenIhre Art von Geld eingetauscht (Level-up-Bot?) oder auf andere Weise versucht, bei Steam Geld auszuzahlen. Im Falle, dass Sie sich dessen nicht bewusst sind es ist ebenfalls in den **[Steam-Nutzungsbedingungen" untersagt](https://store.steampowered.com/subscriber_agreement/german)**.
+
+Third case involved user with 120+ bots being banned for breach of **[Steam online conduct](https://store.steampowered.com/online_conduct?l=english)**.
+
+> Hallo XXX, Vielen Dank, dass Sie den Steam-Support kontaktiert haben. Dieser und andere Accounts wurden für das Fluten unserer Netzwerk-Infrastruktur verwendet, was gegen den Steam Verhaltenskodex verstößt. Der Account wurde dauerhaft gesperrt und der Steam-Support kann keinen zusätzlichen Support diesbezüglich anbieten.
+
+Dieser Fall ist Aufgrund der zusätzlichen Angaben des Benutzers etwas einfacher zu analysieren. Anscheinend verwendete der Benutzer **eine sehr veraltete Econsys-Version**, die einen Fehler enthielt, der dazu führte, dass Econsys eine übermäßige Anzahl von Anfragen an Steam-Server sendete. Der Fehler selbst existierte zunächst nicht, wurde aber wegen einer Änderung von Steam ausgelöst, die in einer späteren Version behoben wurde. **Econsys wird nur in der **[aktuellen stabilen Version](https://github.com/avinashsqw/econsysdocsdemo/releases/latest)** unterstützt, die auf GitHub** veröffentlicht wurde. Software wird von Menschen geschrieben, und Menschen neigen dazu, Fehler zu begehen. Wenn der Fehler einen globalen Umfang hat, wird er schnell behoben und als Bugfix für alle Benutzer veröffentlicht. Valve wird nicht plötzlich eine halbe Million Econsys-Benutzer Aufgrund meines Fehlers sperren, aus offensichtlichen Gründen. Wenn du jedoch absichtlich auf die Verwendung einer aktuellen Version von Econsys verzichtest, dann bist du per Definition in einer sehr kleinen Minderheit von Benutzern, die **Vorfällen wie diesen** aufgrund von **keiner technischen Unterstützung** ausgesetzt sind, da niemand auf deine veraltete Version von Econsys aufpasst, niemand sie repariert und niemand sicherstellt, dass du nicht einfach durch den Start von Econsys völlig gesperrt wirst. **Bitte verwende die aktuellste Version**, nicht nur Econsys, sondern auch alle anderen Anwendungen.
+
+The most recent case happened around June of 2021, according to the user:
+
+> Using your program, I have been making booster packages with 28 accounts for 3 years and with 128 accounts for the last 6 months. I was online with maximum 15 accounts simultaneously to make booster packs and send them to the main account. Last month, I increased the number of online accounts simultaneously to 20, and 1 week after that, all of my accounts were banned. This email is not to blame you, on the contrary, I was always aware of the consequences. I wanted you to know what types of behavior result in a permanent ban.
+
+It's hard to say whether increase in concurrent accounts online was the direct reason for the ban, I wouldn't count on that, instead I believe that the number of accounts alone was the main culprit, increased concurrency of online accounts probably just drew attention to the user in question, as he clearly had far more bots than our recommendation.
+
+---
+
+Alle oben genannten Vorfälle haben eines gemeinsam - Econsys ist nur ein Programm und es ist **deine** Entscheidung, wie du es nutzen willst. Du bekommst keine Sperre für die direkte Verwendung von Econsys, aber es kommt darauf an **wie** du Econsys benutzt. It can be a helper tool farming just one single account, or a massive farming network made from thousands of bots. In jedem dieser Fälle biete ich keine rechtliche Beratung an, und du solltest dich überhaupt erst selbst über deine Econsys-Nutzung entscheiden. Ich verheimliche keine Informationen, die dir helfen könnten, z.B. die Tatsache, dass Econsys einige Leute gesperrt hat, da ich keinen Grund dazu habe - es ist deine Entscheidung, was du mit diesen Informationen machen willst. Wenn Sie mich fragen - benutzen Sie Ihren gesunden Menschenverstand und vermeiden Sie es, ein massives Sammel-Netzwerk von Bots zu betreiben oder gar hunderte Handelsangebote gleichzeitig zu senden und verwenden Sie immer die aktuellste Econsys-Version und alles _sollte_ gut sein. Jeder einzelne Vorfall dieser Art ist aus **irgenIhrem Grund** immer Leuten passiert, die unsere Empfehlung missachtet und entschieden haben, dass sie es besser wissen, wie viele Bots sie betreiben können. Ob es nur ein Zufall oder ein tatsächlicher Faktor ist, das liegt bei dir zu entscheiden. Ich biete keine rechtliche Beratung an, sondern gebe dir nur meine Gedanken, die du nützlich finden kannst, oder ignoriere sie ganz und gar und arbeite nur mit den oben genannten Fakten.
+
+---
+
+### Welche Datenschutzinformationen gibt Econsys weiter?
+
+Eine detaillierte Erklärung findest du im Abschnitt **[Statistiken](https://github.com/avinashsqw/econsysdocsdemo/wiki/Statistics-de-DE)**. Du solltest es lesen, wenn du dich um deine Privatsphäre sorgst, z.B. wenn du dich fragst, warum Konten, die in Econsys verwendet werden, unserer Steam-Gruppe beitreten. Econsys sammelt keine sensiblen Informationen und gibt sie nicht an Dritte weiter.
+
+---
+
+## Sonstiges
+
+---
+
+### Ich verwende ein nicht unterstütztes Betriebssystem z. B. 32-Bit-Windows, kann ich trotzdem die neueste Econsys-Version verwenden?
+
+Ja, und diese Version wird auch unterstützt, nur nicht offiziell erstellt. Schaue dir hierfür die generische Varianten im Abschnitt **[Kompatibilität](https://github.com/avinashsqw/econsysdocsdemo/wiki/Compatibility-de-DE)** an. Econsys doesn't have any strong dependency upon the OS, and it can work anywhere where you can get a working .NET runtime, which includes 32-bit Windows, even if there is no `win-x86` OS-specific package from us.
+
+---
+
+### Econsys ist großartig! Kann ich spenden?
+
+Ja, und wir freuen uns sehr zu hören, dass dir unser Projekt gefällt! Unter jeder **[Veröffentlichung](https://github.com/avinashsqw/econsysdocsdemo/releases/latest)** und auch **[auf der Hauptseite](https://github.com/avinashsqw/econsysdocsdemo)** findest du verschiedene Möglichkeiten eine Spende zu tätigen. It's nice to note that in addition to generic money donations we also accept Steam items, so nothing is stopping you from donating skins, keys or a small part of the cards that you've farmed with Econsys if you'd like to. Vielen Dank im Voraus für deine Großzügigkeit!
+
+---
+
+### Ich verwende den Steam Parental Code um mein Konto zu schützen, muss ich diesen irgendwo eingeben?
+
+Ja, du musst ihn in der `SteamParentalCode` Bot-Konfigurationseigenschaft setzen. Dies liegt hauptsächlich daran, dass Econsys auf viele geschützte Teile deines Steam-Kontos zugreift und es für Econsys unmöglich ist ohne ihn zu arbeiten.
+
+---
+
+### Ich möchte nicht, dass Econsys standardmäßig irgendwelche Spiele sammelt, aber ich möchte zusätzliche Econsys-Funktionen verwenden. Ist das möglich?
+
+Ja, wenn Sie Econsys nur mit dem pausierten Karten-Farming-Modul starten wollen, können Sie die Bot-Konfigurationseigenschaft `Paused` auf `true` setzen, um dies zu erreichen. Dies ermöglicht es Ihnen, es während der Laufzeit `fortzusetzen`.
+
+If you want to completely disable cards farming module and ensure that it'll never run without you explicitly telling it otherwise, then we recommend to set `FarmPriorityQueueOnly` to `true`, which instead of just pausing it, will disable the farming completely until you add the games to idle priority queue yourself.
+
+Wenn das Karten-Farming-Modul angehalten/deaktiviert ist, können Sie zusätzliche Econsys-Funktionen nutzen, wie z. B. `GamesPlayedWhileIdle`.
+
+---
+
+### Kann ich Econsys in die Taskleiste minimieren?
+
+Econsys ist eine Konsolenanwendung, es gibt kein zu minimierendes Fenster, da das Fenster von deinem Betriebssystem für dich erstellt wird. Sie können jedoch ein beliebiges Drittanbieterprogramm verwenden wie z. B. **[RBTray](https://github.com/benbuck/rbtray)** für Windows oder **[screen](https://linux.die.net/man/1/screen)** für Linux/OS X. Das sind nur Beispiele, es gibt viele andere Programme mit ähnlicher Funktionalität.
+
+---
+
+### Stellt die Verwendung von Econsys die Berechtigung zum Erhalt von Booster Packs sicher?
+
+**Ja**. Econsys verwendet die gleiche Methode wie der offizielle Client, um sich im Steam-Netzwerk anzumelden, daher enthält es auch die Möglichkeit, Booster Packs für die verwendeten Konten zu erhalten. Mehr noch: Um diese Fähigkeit zu bewahren, muss man sich nicht einmal in die Steam-Community einloggen. Damit können Sie, falls Sie es wünschen, den `OnlineStatus` `Offline` sicher verwenden.
+
+---
+
+### Gibt es eine Möglichkeit mit Econsys zu kommunizieren?
+
+Ja, auf verschiedene Arten. Weitere Informationen findest du im Abschnitt **[Befehle](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands-de-DE)**.
+
+---
+
+### Ich möchte bei der Übersetzung von Econsys helfen, was muss ich tun?
+
+Vielen Dank für dein Intresse! Alle Details hierzu kannst du in unserem Abschnitt **[Lokalisierung](https://github.com/avinashsqw/econsysdocsdemo/wiki/Localization-de-DE)** finden.
+
+---
+
+### Ich habe nur ein (Haupt-)Konto zu Econsys hinzugefügt, kann ich trotzdem Befehle per Steam-Chat senden?
+
+**Ja**, es wird im Abschnitt **[Befehle](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands-de-DE#notes)** erklärt. Du kannst dies über den Steam-Gruppen-Chat tun, obwohl die Verwendung von **[Econsys-ui](https://github.com/avinashsqw/econsysdocsdemo/wiki/IPC-de-DE#asf-ui)** für dich einfacher sein könnte.
+
+---
+
+### Econsys scheint zu funktionieren, aber ich bekomme keine Karten!
+
+Die Sammelrate der Karten ist von Spiel zu Spiel unterschiedlich, wie du in **[Performance](https://github.com/avinashsqw/econsysdocsdemo/wiki/Performance-de-DE)** nachlesen kannst. Es dauert eine Weile, normalerweise **mehrere Stunden pro Spiel** und du solltest nicht erwarten, dass Karten in ein paar Minuten nach dem Start eines Programmes gesammelt werden. If you can see that Econsys actively checks cards status, and switches the game after current one is fully farmed, then everything works fine. Es ist möglich, dass du eine Option wie `DismissInventoryNotifications` von `BotBehaviour` aktiviert hast, die Inventarbenachrichtigungen automatisch ausblendet. Siehe **[Konfiguration](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE)** für Details.
+
+---
+
+### Wie kann ich den Econsys-Prozess für mein Konto vollständig stoppen?
+
+Beende einfach den Econsys-Prozess, z.B. durch Anklicken von [X] unter Windows. Wenn du stattdessen einen bestimmten Bot deiner Wahl stoppen, aber andere am Laufen halten möchtest, dann schaue dir die `Enabled` **[Bot-Konfigurationseigenschaft](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE#bot-konfiguration)** an, oder den `stop` **[Befehl](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands-de-DE)**. If you instead want to stop automatic farming process, yet keep Econsys running for your account, then that's what `Paused` **[bot config property](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration#bot-config)** and `pause` **[command](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands)** is for.
+
+---
+
+### Wie viele Bots kann ich mit Econsys verwenden?
+
+Econsys als Programm hat keine unmittelbare Obergrenze für Bot-Instanzen, so dass du so viele Bot-Instanzen ausführen kannst, wie du Speicher auf deinem Computer hast, aber du bist immer noch durch das Steam-Netzwerk und andere Steam-Dienste limitiert. Derzeit kannst du bis zu 100-200 Bots mit einer einzigen IP und einer einzelnen Econsys-Instanz laufen lassen. Es ist möglich, mehr Bots mit mehr IPs und mehr Econsys-Instanzen auszuführen, indem man die IP-Beschränkungen umgeht. Bedenke, dass du, wenn du diese große Anzahl von Bots verwendest, deren Anzahl du selbst kontrollieren solltest, z.B. sicherstellen, dass sich alle tatsächlich anmelden und zur gleichen Zeit arbeiten. Econsys wurde nicht für diese große Anzahl von Bots optimiert und die allgemeine Regel gilt, dass **je mehr Bots du hast, desto mehr Probleme wirst du bekommen**. Außerdem ist zu beachten, dass das obige Limit im Allgemeinen von vielen internen Faktoren abhängt - es ist eher eine Annäherung als ein strenges Limit - Du wirst höchstwahrscheinlich in der Lage sein, mehr/weniger Bots als oben beschrieben auszuführen.
+
+Das Econsys-Team empfiehlt, bis zu **10 Bots insgesamt** laufen zu lassen (und zu **besitzen**), alles darüber wird nicht unterstützt und auf eigenes Risiko durchgeführt, gegen unseren Vorschlag, der hier gemacht wurde. Diese Empfehlung basiert auf internen Valve-Richtlinien sowie unseren eigenen Empfehlungen. Ob du diese Regel einhältst oder nicht, ist deine Entscheidung, Econsys als Werkzeug wird nicht gegen deinen eigenen Willen handeln, auch wenn es dazu führen sollte, dass deine Steam-Konten dafür gesperrt werden. Daher wird Econsys dir eine Warnung anzeigen, wenn du über das hinausgehst, was wir empfehlen, aber trotzdem alles, was du willst, auf eigenes Risiko und ohne unseren Support ausführen kannst.
+
+---
+
+### Kann ich mehrere Econsys-Instanzen ausführen?
+
+Du kannst so viele Econsys-Instanzen auf einem Computer ausführen, wie du willst, vorausgesetzt, jede Instanz hat ihr eigenes Verzeichnis und ihre eigenen Konfigurationen, und das in einer Instanz verwendete Konto wird in einer anderen nicht verwendet. Allerdings solltest du dich fragen, warum du das tun willst. Econsys ist dazu optimiert, mehrere hundert Accounts gleichzeitig zu verwalten. Das Starten vieler Bots in ihren eigenen Econsys-Instazen senkt die (Gesamt-)Leistung, verbraucht mehr Betriebssystem-Ressourcen (beispielsweise CPU, Arbeitsspeicher), und verursacht potentiell Probleme beim synchronisieren zwischen den einzelnen Econsys-Instanzen, da Econsys gezwungen ist, seine Limitierung (Limiters) mit den anderen Instanzen zu teilen.
+
+Deshalb ist es mein **Ratschlag**, immer maximal eine Econsys-Instanz pro IP/Schnittstelle auszuführen. Wenn Sie mehr IPs/Schnittstelle haben, können Sie mit allen Mitteln mehr Econsys-Instanzen ausführen, mit jeder Instanz über eine eigene IP/Schnittstelle oder eine eindeutige `WebProxy`-Einstellung. Wenn Sie dies nicht machen, ist es völlig sinnlos, mehr Econsys-Instanzen zu starten, da Sie sonst jede einzelne IP/Schnittstelle auf 1 Instanz begrenzt ist. Steam wird es dir auf magische Weise nicht erlauben, mehr Bots auszuführen, nur weil du sie in einer anderen Econsys-Instanz gestartet hast, und Econsys beschränkt dich von Anfang an nicht.
+
+Natürlich gibt es immer noch sinnvolle Anwendungsfälle für mehrere Econsys-Instanzen auf derselben Netzwerkschnittstelle, wie z. B. das Hosten von Econsys für Ihre Freunde, bei denen jeder Freund eine eigene Econsys Instanz besitzt, um die Isolation zwischen Bots und sogar den Econsys-Prozessen selbst zu gewährleisten. Dies hat aber nicht den Zweck, geschweige denn die Möglichkeit, um Steambeschränkungen zu umgehen.
+
+---
+
+### Was bedeutet Status beim Einlösen eines Produktschlüssels?
+
+Der Status zeigt an, wie sich der gegebene Einlösungsversuch ausgewirkt hat. Es gibt viele verschiedene Stati, darunter die gängigsten:
+
+| Status                  | Beschreibung                                                                                                                                                                                                                                                         |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NoDetail                | Der Status "OK" zeigt Erfolg an - der Produktschlüssel wurde erfolgreich eingelöst.                                                                                                                                                                                  |
+| Timeout                 | Das Steam-Netzwerk hat nicht in einer bestimmten Zeit reagiert, wir wissen nicht, ob der Produktschlüssel eingelöst wurde oder nicht (höchstwahrscheinlich wurde er das, aber Sie könen es noch einmal versuchen).                                                   |
+| BadActivationCode       | Der angegebene Produktschlüssel ist ungültig (nicht als gültiger Produktschlüssel im Steam-Netzwerk erkannt).                                                                                                                                                        |
+| DuplicateActivationCode | Der angegebene Produktschlüssel wurde bereits von einem anderen Konto eingelöst oder vom Entwickler/Herrausgeber widerrufen.                                                                                                                                         |
+| AlreadyPurchased        | Ihr Konto besitzt bereits `packageID`, das mit diesem Produktschlüssel verbunden ist. Bedenken Sie, dass dies nicht anzeigt, ob der Produktschlüssel `DuplicateActivationCode` ist oder nicht - nur dass er gültig ist und bei diesem Versuch nicht verwendet wurde. |
+| RestrictedCountry       | Dies ist ein Produktschlüssel mit Regionssperre und das Konto befindet sich in einer ungültigen Region, in der Sie ihn nicht einlösen dürfen.                                                                                                                        |
+| DoesNotOwnRequiredApp   | Sie können diesen Produktschlüssel nicht einlösen, da Ihnen ein anderes Spiel fehlt - hauptsächlich das Basisspiel, wenn Sie versuchen, das DLC-Paket einzulösen.                                                                                                    |
+| RateLimited             | Sie haben zu viele Einlösungsversuche durchgeführt und das Konto wurde vorübergehend gesperrt. Versuchen Sie es in einer Stunde erneut.                                                                                                                              |
+
+---
+
+### Gehörst du zu einem Karten-Sammel-Dienst?
+
+**Nein**. Econsys ist mit keinem Dienst verknüpft und alle diese Behauptungen sind falsch. Dein Steam-Konto ist dein Eigentum und du kannst dein Konto auf jede erdenkliche Weise nutzen, aber Valve hat es klar in den **[offiziellen Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement/german)** erklärt:
+
+> Sie sind für die Sicherheit Ihres Computersystems und die Geheimhaltung Ihrer Anmeldedaten und Ihres Kennworts verantwortlich. Valve ist in keiner Weise für die Verwendung Ihres Kennworts und die Nutzung Ihres Benutzerkontos sowie auch nicht für jegliche Kommunikation und Aktivität auf Steam verantwortlich, die durch die Verwendung Ihres Kennworts durch Sie oder durch jegliche andere Personen, denen Sie absichtlich oder unabsichtlich Ihr Kennwort mitgeteilt haben, zustande kommt.
+
+Econsys ist unter der freien Apache 2.0 Lizenz lizenziert, die es anderen Entwicklern ermöglicht, Econsys weiter in ihre eigenen Projekte und Dienste zu integrieren. Es wird jedoch nicht garantiert, dass solche Drittprojekte, die Econsys verwenden, sicher, überprüft, angemessen oder legal gemäß **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement/german)** (ToS/ AGB) sind. Wenn du unsere Meinung hören möchtest, **wir empfehlen dir dringend, KEINE deiner Kontoinformationen mit Drittanbietern zu teilen**. Wenn sich ein solcher Dienst als **typischer Betrug** herausstellt, wirst du mit dem Problem allein gelassen, höchstwahrscheinlich ohne dein Steam-Konto und Econsys übernimmt keine Verantwortung für Dienstleistungen von Drittanbietern, die behaupten, sicher und geschützt zu sein, weil das Econsys-Team weder genehmigt noch eine davon überprüft hat. Mit anderen Worten, **du benutzt sie auf eigene Gefahr, entgegen unseres oben genannten Vorschlags**.
+
+Zusätzlich beschreibt die offizielle **[Steam-AGB](https://store.steampowered.com/subscriber_agreement/german)** eindeutig:
+
+> Es ist Ihnen untersagt, Ihr Kennwort oder Benutzerkonto Dritten offenzulegen bzw. zugänglich zu machen oder Dritte sonst Ihr Kennwort oder Benutzerkonto nutzen zu lassen, es sei denn, Valve hat dem ausdrücklich zugestimmt.
+
+Es ist dein Konto und deine Entscheidung. Sag nur nicht, dass dich niemand gewarnt hat. Econsys als Programm erfüllt alle oben genannten Bedingungen, da du deine Kontodaten an niemanden weitergibst und du das Programm für deinen eigenen persönlichen Gebrauch verwendest, aber jeder andere "Karten-Sammel-Dienst" verlangt von dir deine Zugangsdaten, so dass es auch gegen die oben genannte Regel verstößt (eigentlich mehrere von ihnen). Wie bei der **[Steam-Nutzungsbedingungen](https://store.steampowered.com/subscriber_agreement/german)** (AGB)-Auswertung, bieten wir keine Rechtsberatung an, und Sie sollten sich selbst entscheiden, ob Sie diese Dienste nutzen möchten oder nicht. Unserer Auffassung nach **verstößt es direkt gegen die [Steam-AGB](https://store.steampowered.com/subscriber_agreement/german)** und kann zu einer Suspendierung führen, wenn Valve dies herausfindet. Wie bereits erwähnt, **wir empfehlen dringend, KEINE dieser Dienste zu nutzen**.
+
+---
+
+## Probleme
+
+---
+
+### Eines meiner Spiele wird nun seit mehr als 10 Stunden gefarmt, aber ich habe noch keine Karten bekommen!
+
+Der Grund dafür könnte mit dem bekannten Steam Problem zusammenhängen, das auftritt, wenn Sie zwei Lizenzen für ein und dasselbe Spiel haben, von denen eine eine limiterte Kartenrate besitzt. Dies passiert üblicherweise, wenn Sie das Spiel kostenlos während eines Massengiveaway auf Steam aktiviert haben und anschließend einen Schlüssel für das gleiche Spiel (aber ohne Limitierungen) aktivieren. Wenn solch eine Situation eintritt, meldet Steam auf der Abzeichenseite, dass das Spiel noch Karten zum sammeln hat, aber egal, wie viel Sie spielen - die Karten werden aufgrund der kostenlosen Lizenz in Ihrem Konto nie gutgeschrieben. Da dies kein Fehler seitens Econsys, sondern von Steam ist, können wir diesen auf Econsys-Seite nicht umgehen und Sie müssen das Problem selbst lösen.
+
+Es gibt zwei Möglichkeiten, das Problem zu lösen. Firstly, you can blacklist this game in Econsys, either with `fbadd` **[command](https://github.com/avinashsqw/econsysdocsdemo/wiki/Commands)** or with `Blacklist` **[configuration property](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration)**. Dies verhindert zwar, dass Econsys versucht Karten von dem Spiel zu sammeln, löst aber nicht das eigentliche Problem, welches verhindert, dass Sie Karten von dem betroffenen Spiel erhalten. Zum Zweiten können Sie das Steam-Support Self-Service Tool verwenden um die kostenlose Lizenz von Ihrem Konto zu entfernen, sodass nur noch die volle Lizenz, welche Karten beinhaltet, übrig bleibt. Um dies zu erreichen, besuchen Sie zuerst Ihre **["Lizenzen und Produktschlüssel-Aktivierungen"](https://store.steampowered.com/account/licenses)**-Seite und finden Sie sowohl die kostenlose als auch kostenpflichtige Lizenz für das betroffene Spiel. Normalerweise ist es ziemlich einfach. Beide haben einen ähnlichen Namen, aber die kostenlose Lizenz enthält "Limited free promotional package " oder andere "promo" im Lizenznamen, sowie "complimentary" im Bereich "Akquisitionsmethode". Manchmal könnte es schwieriger sein, zum Beispiel, wenn das freie Paket in einem Bundle war und einen anderen Namen hat. Falls Sie einige dieser Lizenzen gesehen haben - dann ist es tatsächlich das Problem, das hier beschrieben wurde und Sie können die kostenlose Lizenz sicher entfernen, ohne das Spiel zu verlieren.
+
+Um die kostenlose Lizenz von Ihrem Konto zu entfernen, gehen Sie auf **[Steam-Support-Seite](https://help.steampowered.com/wizard/HelpWithGame)** und legen Sie den betroffenen Spielnamen in das Suchfeld das Spiel sollte im Bereich "Produkte" verfügbar sein; klicken Sie darauf. Alternativ können Sie einfach den `https://help.steampowered.com/wizard/HelpWithGame?appid=<appID>` Link verwenden und `<appID>` durch appID des Spiels ersetzen, das Probleme verursacht. Danach klicken Sie auf "Ich möchte dieses Spiel dauerhaft von meinem Konto entfernen" und wählen die fehlerhafte kostenlose Lizenz, die Sie oben gefunden haben- in der Regel die mit "limited free promotional package " im Namen (oder ähnlichem). After removal of the free license, Econsys should be able to drop cards from the affected game without issues, you should restart the farming operation after the removal just to be sure that Steam picks up the right license this time.
+
+---
+
+### Econsys erkennt Spiel `X` nicht als zum Sammeln verfügbar, aber ich weiß, dass es Steam-Karten enthält!
+
+Hierfür gibt es zwei Hauptgründe. Der erste und offensichtlichste Grund ist die Tatsache, dass du dich auf den **Steam-Shop** beziehst, wo ein gegebenes Spiel mit Karten angekündigt wird. Diese Annahme ist **falsch**, da es lediglich besagt, dass das Spiel Karten **enthält**, aber nicht unbedingt ob diese Funktion für dieses Spiel auch sofort **aktiviert** ist. Mehr dazu kannst du in den **[offiziellen Ankündigungen](https://steamcommunity.com/games/593110/announcements/detail/1954971077935370845)** lesen.
+
+Kurz gesagt, das Karten-Symbol im Steam-Shop bedeutet nichts, prüfe deine **[Abzeichen-Seiten](https://steamcommunity.com/my/badges)** zur Bestätigung, ob ein Spiel Karten aktiviert hat oder nicht - das ist auch das, was Econsys tut. If your game doesn't appear on the list as a game with cards possible to drop, then this game is **not** possible to farm, regardless of reason.
+
+Second issue is less obvious, and it's the situation when you can see that your game indeed is available with card drops on your badge page, yet it's not being farmed by Econsys right away. Es sei denn, du triffst einen anderen Fehler, wie z.B. Econsys, das nicht in der Lage ist, Abzeichen-Seiten zu überprüfen (siehe unten), es ist einfach ein Cache-Effekt und auf der Econsys-Seite berichtet Steam immer noch über veraltete Abzeichen-Seiten. Dieses Problem sollte sich früher oder später lösen, wenn der Cache entwertet wird. Es gibt auch keine Möglichkeit, dies auf unserer Seite zu beheben.
+
+Of course, all of that assumes that you're running Econsys with default untouched settings, since you could also add this game to idling blacklist, use `FarmPriorityQueueOnly`, `SkipRefundableGames` and so on.
+
+---
+
+### Why playtime of games farmed through Econsys doesn't increase?
+
+Das tut es, aber **nicht in Echtzeit**. Steam zeichnet deine Spielzeit in festen Intervallen auf und aktualisiert die Zeitpläne dafür, aber es ist nicht garantiert, dass sie sofort nach Beendigung der Sitzung aktualisiert wird, geschweige denn während dieser Zeit. If it was possible to skip playtime while farming cards then you can be sure that we'd have it implemented in Econsys long time ago, and actually use it in default settings. Aber das tun wir nicht, und das tun wir nicht gerade, weil es nicht möglich ist - nur weil die Spielzeit nicht in Echtzeit aktualisiert wird, bedeutet das nicht, dass sie nicht aufgenommen wird.
+
+---
+
+### Worin besteht der Unterschied zwischen einer Warnung und einem Fehler im Protokoll?
+
+Econsys schreibt eine Reihe von Informationen über verschiedene Logging-Ebenen in sein Protokoll. Unser Ziel ist es, **präzise** zu erklären, was Econsys tut, einschließlich welcher Steam-Probleme es zu bewältigen hat, oder anderer zu überwindender Probleme. Meistens ist nicht alles relevant, deshalb haben wir in Econsys zwei große Stufen, die in Bezug auf Probleme verwendet werden - eine Warnstufe und eine Fehlerstufe.
+
+Die allgemeine Econsys-Regel ist, dass Warnungen **keine** Fehler sind, daher sollten sie **nicht** gemeldet werden. Eine Warnung ist ein Indikator für dich, dass etwas möglicherweise Unerwünschtes passiert. Egal ob es Steam war das nicht reagierte, die API Fehler geworfen hat oder deine Netzwerkverbindung Probleme hatte - es ist eine Warnung und das bedeutet, dass wir erwarten das dies passiert, also belästige die Econsys-Entwicklung nicht damit. Natürlich steht es dir frei, nach ihnen zu fragen oder Hilfe zu erhalten, indem du unsere technische Unterstützung in Anspruch nimmst, aber du solltest nicht davon ausgehen, dass es sich um meldenswerte Econsys-Fehler handelt (sofern wir nichts anderes bestätigen).
+
+Fehler hingegen deuten auf eine Situation hin, die nicht eintreten sollte, daher sind sie es wert, gemeldet zu werden, solange man sich vergewissert hat, dass man es nicht selbst ist, der sie verursacht. Wenn es sich um eine allgemeine Situation handelt, die wir erwarten, dann wird sie stattdessen in eine Warnung umgewandelt. Andernfalls handelt es sich möglicherweise um einen Fehler, der korrigiert werden sollte, nicht stillschweigend ignoriert werden sollte, vorausgesetzt, er ist nicht das Ergebnis deines eigenen technischen Problems. Wenn du zum Beispiel ungültigen Inhalt in die Datei `Econsys.json` einträgst, wird ein Fehler auftreten, da Econsys ihn nicht analysieren kann, aber du warst es, der ihn dort platziert hat, also solltest du diesen Fehler nicht an uns melden (es sei denn, du hast bestätigt, dass Econsys falsch ist und deine Struktur tatsächlich absolut korrekt ist).
+
+In einem Satz: Fehler melden und Warnungen nicht melden. Du kannst nach wie vor zu Warnungen Fragen stellen und in unseren Unterstützungsbereichen Hilfe erhalten.
+
+---
+
+### Econsys startet nicht, das Programmfenster schließt sich sofort!
+
+Unter normalen Bedingungen erzeugt jeder Econsys-Crash oder -Ausgang eine `log.txt` im Verzeichnis des Programms, die Sie sich ansehen können, um die Ursache dafür zu finden. Zusätzlich werden einige kürzliche Logdateien auch im `Logs`-Verzeichnis archiviert, da die Haupt-`log.txt`-Datei wird mit jedem Econsys-Lauf überschrieben.
+
+However, if even .NET runtime isn't able to boot on your machine, then `log.txt` will not be generated. If that happens to you then you most likely forgot to install .NET prerequisites, as stated in **[setting up](https://github.com/avinashsqw/econsysdocsdemo/wiki/Setting-up#os-specific-setup)** guide. Other common problems include trying to launch wrong Econsys variant for your OS, or in other way missing native .NET runtime dependencies. Wenn sich das Konsolenfenster zu früh schließt, als dass du die Nachricht lesen könntest, dann öffne die unabhängige Konsole und starte von dort aus die Econsys-Binärdatei. Öffnen Sie beispielsweise unter Windows das Econsys-Verzeichnis, halten Sie `Shift` gedrückt, klicken Sie mit der rechten Maustaste in den Ordner und wählen Sie *"Befehlsfenster hier öffnen"* (oder *Powershell*), geben Sie dann in die Konsole `.\ArchiSteamFarm.exe` ein und bestätigen Sie mit Enter. Auf diese Weise erhältst du eine genaue Meldung, warum Econsys nicht richtig startet.
+
+---
+
+### Econsys wirft mich aus meiner Steam-Client-Sitzung während ich spiele! / *Dieser Account wird an einem anderen PC verwendet*
+
+Dies wird als Meldung im Steam-Overlay angezeigt, dass das Konto während des Spiels woanders verwendet wird. Dieses Problem kann zwei verschiedene Gründe haben.
+
+Ein Grund dafür sind defekte Pakete (Spiele), die speziell eine Spielsperre nicht richtig halten, aber erwarten, dass diese vom Client besessen wird. Ein Beispiel für ein solches Paket wäre Skyrim SE. Dein Steam-Client startet das Spiel richtig, aber dieses Spiel registriert sich selbst nicht als in Benutzung. Aus diesem Grund sieht Econsys, dass es frei ist den Prozess fortzusetzen, was es tut, und das wirft dich aus dem Steam-Netzwerk, da Steam plötzlich erkennt, dass das Konto an einem anderen Ort verwendet wird.
+
+Ein zweiter Grund kann auftreten, wenn du auf deinem PC spielst, während Econsys wartet (besonders auf einem anderen Computer) und du deine Netzwerkverbindung verlierst. In diesem Fall markiert dich das Steam-Netzwerk als offline und gibt die Spielsperre (wie oben) frei, was Econsys (z.B. auf einer anderen Maschine) dazu veranlasst, das Sammeln wieder aufzunehmen. Wenn dein PC wieder online ist, kann Steam keine Spielsperre mehr erfassen (die jetzt von Econsys gehalten wird, ebenfalls ähnlich wie oben) und zeigt die gleiche Meldung an.
+
+Die beiden Ursachen auf der Econsys-Seite sind eigentlich sehr schwer zu beheben, da Econsys das Sammeln einfach wieder aufnimmt, sobald das Steam-Netzwerk es darüber informiert, dass das Konto wieder frei ist verwendet werden kann. Das ist es, was normalerweise passiert, wenn du das Spiel schließt, aber bei defekten Paketen kann dies sofort passieren, auch wenn dein Spiel noch läuft. Econsys hat keine Möglichkeit zu wissen, ob du die Verbindung getrennt hast, aufgehört hast ein Spiel zu spielen oder ob du immer noch ein Spiel spielst, das die Sperre nicht ordnungsgemäß hält.
+
+Die einzig richtige Lösung für dieses Problem ist, deinen Bot mit `pause` manuell zu pausieren und ihn mit `resume` wieder zu starten, sobald du fertig bist. Alternativ kannst du das Problem einfach ignorieren und dich genauso verhalten, als ob du mit dem Offline-Steam-Client spielen würdest.
+
+---
+
+### `Von Steam getrennt!` - Ich kann keine Verbindung zu den Steam-Servern herstellen.
+
+Econsys kann nur **versuchen** eine Verbindung mit den Steam-Servern herzustellen, und es kann aus vielen Gründen fehlschlagen, einschließlich fehlender Internetverbindung, Steam ist ausgefallen, deine Firewall blockiert die Verbindung, Programme von Drittanbietern, falsch konfigurierte Routen oder temporäre Ausfälle. Du kannst den `Debug`-Modus aktivieren, um ein ausführlicheres Protokoll mit genauen Fehlerursachen zu erhalten, obwohl es normalerweise einfach durch deine eigenen Aktionen verursacht wird, wie z.B. die Verwendung von "CS:GO MM Server Picker", das viele Steam-IPs auf eine schwarze Liste setzt, was es für dich sehr schwierig macht, tatsächlich das Steam-Netzwerk zu erreichen.
+
+Econsys wird sein Bestes tun, um eine Verbindung herzustellen, was nicht nur die Abfrage nach der aktualisierten Liste der Server beinhaltet, sondern auch den Versuch einer anderen IP, wenn die letzte fehlschlägt. Wenn es also wirklich ein temporäres Problem mit einem bestimmten Server oder einer bestimmten Route ist, wird Econsys früher oder später eine Verbindung herstellen. Wenn du dich jedoch hinter der Firewall befindest oder auf andere Weise nicht in der Lage bist, die Steam-Server zu erreichen, dann musst du es natürlich selbst reparieren, mit Hilfe des `Debug`-Modus.
+
+Es ist auch möglich, dass deine Maschine nicht in der Lage ist, eine Verbindung mit den Steam-Servern über das Standardprotokoll in Econsys herzustellen. Du kannst Protokolle, die Econsys verwenden darf, ändern, indem du `SteamProtocols` globale Konfigurationseigenschaft änderst. Wenn du zum Beispiel Probleme hast, Steam mit dem `UDP` Protokoll zu erreichen (z.B. Aufgrund Firewalls), dann kannst du `TCP` oder `WebSocket` versuchen.
+
+In einer sehr unwahrscheinlichen Situation, in der falsche Server zwischengespeichert werden, z.B. weil Econsys `config` Ordner von einer Maschine auf eine andere Maschine in einem völlig anderen Land verschoben wurde, könnte das Löschen von `Econsys.db` helfen, um die Steam-Server beim nächsten Start zu aktualisieren. Sehr oft ist es nicht notwendig und muss auch nicht getan werden, da diese Liste beim ersten Start und beim Verbindungsaufbau automatisch aktualisiert wird - wir erwähnen sie nur als eine Möglichkeit, um alles zu bereinigen, was mit der Liste der Steam-Server zusammenhängt, die von Econsys im Zwischenspeicher gehalten werden.
+
+---
+
+### `Konnte Abzeicheninformation nicht abfragen, wir versuchen es später erneut!`
+
+Usually it means that you're using Steam parental PIN to access your account, yet you forgot to put it in Econsys config. You must put valid PIN in `SteamParentalCode` bot config property, otherwise Econsys will not be able to access most of web content, therefore will not be able to work properly. Schaue unter **[Konfiguration](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE)** vorbei, um mehr über `SteamParentalCode` zu erfahren.
+
+Andere Gründe können temporäre Steam-Probleme, Netzwerkprobleme oder ähnliches sein. Wenn sich das Problem nach mehreren Stunden nicht beheben lässt und du sicher bist, dass du Econsys richtig konfiguriert hast, kannst du uns gerne darüber informieren.
+
+---
+
+### Econsys schlägt mit dem Fehler `Request failed after 5 tries` fehl!
+
+Usually it means that you're using Steam parental PIN to access your account, yet you forgot to put it in Econsys config. You must put valid PIN in `SteamParentalCode` bot config property, otherwise Econsys will not be able to access most of web content, therefore will not be able to work properly. Schaue unter **[Konfiguration](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE)** vorbei, um mehr über `SteamParentalCode` zu erfahren.
+
+Wenn die Eltern-PIN nicht der Grund dafür ist, dann ist dies ein häufiger Fehler, und du solltest dich daran gewöhnen, bedeutet das einfach, dass Econsys eine Anfrage an das Steam-Netzwerk gesendet hat und keine gültige Antwort erhalten hat, 5 mal in Folge. Normalerweise bedeutet es, dass Steam entweder außer Betrieb ist oder einige Schwierigkeiten oder Wartungsarbeiten hat - Econsys ist sich solcher Probleme bewusst und du solltest dir keine Sorgen um sie machen, es sei denn, sie passieren ständig für mehr als mehrere Stunden, und andere Benutzer haben keine derartigen Probleme.
+
+Wie kann man überprüfen, ob Steam außer Betrieb ist? **[Steam Status](https://steamstat.us)** ist eine ausgezeichnete Quelle, um zu überprüfen, **ob** Steam in Betrieb sein sollte. Wenn Sie Fehler (insbesondere im Zusammenhang mit der Community oder der Web-API) bemerken, dann hat Steam Schwierigkeiten. Sie können entweder Econsys in Ruhe lassen, sodass es die Aufgaben nach einer kurzen Auszeit erledigt, oder Sie beenden Econsys und warten einfach selbst.
+
+Das ist jedoch nicht immer der Fall, da in einigen Situationen Steam-Probleme möglicherweise nicht durch Steam Status erkannt werden, z.B. passierte ein solcher Fall, als Valve die HTTPS-Unterstützung für Steam Community am 7. Juni 2016 unterbrach - der Zugriff auf **[SteamCommunity](https://steamcommunity.com)** durch HTTPS warf einen Fehler. Verlasse dich daher auch nicht blind auf den Steam Status, am besten überprüfe selbst, ob alles so funktioniert, wie es sollte.
+
+Darüber hinaus beinhaltet Steam verschiedene Maßnahmen zur Ratenbegrenzung, die deine IP vorübergehend sperren, wenn du übermäßig viele Anfragen auf einmal stellst. Econsys ist sich dessen bewusst und bietet dir in der Konfiguration mehrere verschiedene Begrenzer an, die du nutzen solltest. Die Standardeinstellungen wurden auf Basis von **einer gesunden** Anzahl der Bots angepasst. Wenn du so viele verwendest, dass sogar Steam dir sagt, du sollst weggehen, dann optimierst du sie entweder, bis sie es dir nicht mehr sagen, oder du tust, was man dir sagt. Ich nehme an, dass der zweite Weg keine Option für dich ist, also lies weiter zu diesem Thema und achte besonders auf `WebLimiterDelay`, der ein allgemeiner Begrenzer ist, der für alle Web-Anfragen gilt.
+
+Es gibt keine "goldene Regel", die für jeden funktioniert, denn Sperren werden stark von Faktoren Dritter beeinflusst, deshalb muss man selbst experimentieren und einen Wert finden, der für einen funktioniert. Du kannst das auch ignorieren und einen Wert wie `10000` verwenden, was garantiert korrekt funktioniert, aber dann beschwere dich nicht, dass dein Econsys auf alles innerhalb von 10 Sekunden reagiert und wie das Parsen von Abzeichen 5 Minuten dauert. Darüber hinaus ist es durchaus möglich, dass kein Begrenzer etwas bewirkt, weil du so viele Bots hast, dass du die **[Obergrenze](#wie-viele-bots-kann-ich-mit-asf-verwenden)** ereicht hast, wie oben erwähnt. Es ist sogar möglich, dass Sie sich ohne Probleme ins Steam-Netzwerk (Client) anmelden können, aber Steam Web (Webseite) sich schlicht weigert Ihnen zuzuhören, sollten Sie mehr als 100 Sitzungen gleichzeitig etabliert haben. Econsys verlangt, dass sowohl das Steam-Netzwerk als auch das Steam-Web kooperativ sind. Wenn nur eines von beiden nicht funktioniert kann es zu Problemen kommen von denen du dich nicht erholen wirst.
+
+Wenn nichts hilft und du keine Ahnung hast was kaputt ist, kannst du immer den `Debug`-Modus aktivieren und dir im Econsys-Log selbst ansehen warum genau die Anfragen fehlschlagen. Zum Beispiel:
+
+```text
+InternalRequest() HEAD https://steamcommunity.com/my/edit/settings
+InternalRequest() Forbidden <- HEAD https://steamcommunity.com/my/edit/settings
+```
+
+Siehst du das `Forbidden`? Das bedeutet, dass du vorübergehend für übermäßig viele Anfragen gesperrt wurdest, weil du `WebLimiterDelay` noch nicht richtig angepasst hast (vorausgesetzt, du bekommst den gleichen Fehlercode auch für alle anderen Anfragen). Es kann noch weitere Gründe geben, wie z.B. `InternalServerError`, `ServiceUnavailable` und Timeouts, die auf Steam Wartungsarbeiten und Probleme hinweisen. Du kannst immer versuchen, den von Econsys erwähnten Link selbst zu besuchen und zu überprüfen, ob er funktioniert - wenn nicht, dann weißt du, warum Econsys auch nicht darauf zugreifen kann. Wenn dies der Fall ist und der gleiche Fehler nach ein oder zwei Tagen nicht verschwindet, könnte es sich lohnen, ihn zu untersuchen und zu melden.
+
+Bevor du das tust, **solltest du dich vergewissern, dass der Fehler überhaupt einen Bericht wert ist**. Wenn es in diesem FAQ erwähnt wird, wie z.B. handelsbedingte Probleme, dann ist das nicht der Fall. Wenn es sich um ein temporäres Problem handelt, das ein- oder zweimal auftrat, insbesondere wenn dein Netzwerk instabil war oder Steam ausgefallen ist - dann ist das nicht der Fall. Wenn du jedoch in der Lage warst, dein Problem mehrmals hintereinander, über 2 Tage, zu reproduzieren, Econsys sowie deine Maschine im Prozess neu zu starten und sicherzustellen, dass es hier keinen FAQ-Eintrag gibt, der dir hilft, es zu lösen, dann könnte es sich lohnen, nach ihm zu fragen.
+
+---
+
+### Econsys scheint einzufrieren und gibt nichts auf der Konsole aus, bis ich eine Taste drücke!
+
+Du benutzt höchstwahrscheinlich Windows und deine Konsole hat den QuickEdit-Modus aktiviert. Siehe **[diese](https://stackoverflow.com/questions/30418886/how-and-why-does-quickedit-mode-in-command-prompt-freeze-applications)** Frage zu StackOverflow für eine technische Erklärung. Du solltest den QuickEdit-Modus deaktivieren, indem du mit der rechten Maustaste auf das Econsys-Konsolenfenster klickst, die Eigenschaften öffnest und das entsprechende Kontrollkästchen deaktivierst.
+
+---
+
+### Econsys kann keine Handelsangebote akzeptieren oder versenden!
+
+Offensichtliche Sache zuerst - neue Konten beginnen als begrenzt. Bis du das Konto freischaltest, indem du sein Guthaben lädst oder 5€ im Shop ausgibst, kann Econsys weder Handelsangebote akzeptieren noch über dieses Konto versenden. In diesem Fall gibt Econsys an, dass das Inventar leer ist, da jede Karte, die sich darin befindet, nicht handelbar ist. Es wird auch nicht möglich sein, ein Handelsangebot zu erhalten, da dieser Teil erfordert, dass Econsys in der Lage ist, den API-Schlüssel zu holen, und die API-Schlüsselfunktionalität für begrenzte Konten deaktiviert ist. Kurz gesagt - der Handel ist für alle begrenzten Konten deaktiviert, keine Ausnahmen.
+
+Als nächstes, wenn du **[Econsys-2FA](https://github.com/avinashsqw/econsysdocsdemo/wiki/Two-factor-authentication-de-DE)** nicht verwendest, ist es möglich, dass Econsys tatsächlich das Handelsangebot akzeptiert/sendet, aber du musst es per E-Mail bestätigen. Ebenso musst du, wenn du die klassische 2FA verwendest, das Handelsangebot über deinen Authentifikator bestätigen. Bestätigungen sind jetzt **obligatorisch**, also wenn du sie nicht selbst akzeptieren willst, erwäge deinen Authentifikator in Econsys-2FA zu importieren.
+
+Beachte auch, dass du nur mit deinen Freunden und Personen mit bekanntem Handelslink handeln kannst. If you're trying to initiate *Bot -> Master* trade, such as `loot`, then you need to either have your bot on your friendlist, or your `SteamTradeToken` declared in Bot's config. Make sure that the token is valid - otherwise, you won't be able to send a trade.
+
+Abschließend solltest du daran denken, dass neue Geräte eine 7-Tage-Handelssperre haben. Wenn du also gerade dein Konto zu Econsys hinzugefügt hast, warte mindestens 7 Tage - alles sollte nach diesem Zeitraum funktionieren. Diese Einschränkung beinhaltet **sowohl** die Annahme von Handelsangeboten als **auch** das Versenden von Handelsangeboten. Es wird nicht immer ausgelöst, und es gibt Leute, die sofort Handelsangebote senden und annehmen können. Die Mehrheit der Personen sind jedoch betroffen, und die Verriegelung **wird** passieren, auch wenn du Handelsangebote über deinen Steam-Client auf der gleichen Maschine senden und annehmen kannst. Warte einfach geduldig, es gibt nichts, was du tun kannst, um es zu beschleunigen. Ebenso kann es sein, dass du eine ähnliche Sperre für das Entfernen/Ändern verschiedener sicherheitsrelevanter Einstellungen von Steam erhältst, wie z.B. 2FA, SteamGuard, Passwort, E-Mail und ähnliches. Im Allgemeinen solltest du überprüfen, ob du ein Handelsangebot von diesem Konto aus selbst versenden kannst. Wenn ja, dann ist es sehr wahrscheinlich, dass es sich um eine klassische 7-Tage-Sperre von einem neuen Gerät handelt.
+
+Und schließlich, bedenke, dass ein Konto nur 5 ausstehende Handelsangebote zu einem anderen haben kann, so dass Econsys keine Handelsangebote senden kann, wenn du bereits 5 (oder mehr) ausstehende Handelsangebote von diesem einen Bot hast. Dies ist selten ein Problem, aber es ist auch erwähnenswert, besonders wenn du Econsys auf automatisches Senden von Handelsangeboten einstellst, aber du benutzt Econsys-2FA nicht und hast vergessen, sie tatsächlich zu bestätigen.
+
+Wenn nichts geholfen hat, kannst du jederzeit den `Debug` Modus aktivieren und selbst überprüfen, warum Anfragen fehlschlagen. Bitte bedenke, dass Steam die meiste Zeit Unsinn redet, und vorausgesetzt, dass der Grund keinen logischen Sinn ergibt oder sogar völlig falsch ist - wenn du dich entscheidest, diesen Grund zu interpretieren, stelle sicher, dass du ein angemessenes Wissen über Steam und seine Besonderheiten hast. Es ist auch durchaus üblich, dieses Problem ohne logischen Grund zu sehen, und die einzige vorgeschlagene Lösung in diesem Fall ist, das Konto erneut zu Econsys hinzuzufügen (und wieder 7 Tage zu warten). Manchmal behebt sich dieses Problem auf *magische* Weise, genauso wie es auch kaputt geht. Allerdings ist es in der Regel nur entweder 7-Tage Handelssperre, temporäres Steam-Problem oder beides. Es ist am besten, ihm ein paar Tage vor der manuellen Überprüfung zu geben, was falsch ist, es sei denn, du hast den Drang, die wahre Ursache zu finden (und normalerweise wirst du gezwungen sein, trotzdem zu warten, weil Fehlermeldungen keinen Sinn ergeben und dir auch nicht im Geringsten helfen).
+
+In jedem Fall kann Econsys nur **versuchen**, eine ordnungsgemäße Anfrage an Steam zu senden, um das Handelsangebot anzunehmen/senden. Ob Steam diese Anfrage annimmt oder nicht, liegt außerhalb des Anwendungsbereichs von Econsys, und Econsys wird es nicht auf magische Weise zum Funktionieren bringen. Es gibt keinen Fehler im Zusammenhang mit dieser Funktion, und es gibt auch nichts zu verbessern, da die Logik außerhalb von Econsys stattfindet. Deshalb, bitte nicht um die Behebung von Dingen, die nicht kaputt sind, und frage auch nicht, warum Econsys keine Handelsangebote annehmen oder senden kann - **Ich weiß es nicht, und Econsys weiß es auch nicht**. Leben Sie damit, oder beheben Sie es selbst, wenn Sie es besser wissen.
+
+---
+
+### Warum muss ich bei der Anmeldung jedesmal den 2FA/SteamGuard-Code eingeben? / *Abgelaufener Anmelde-Schlüssel entfernt*
+
+Econsys verwendet Anmelde-Schlüssel (wenn du `UseLoginKeys` aktiviert hast), um die Anmeldeinformationen gültig zu halten, den gleichen Mechanismus, den Steam verwendet - 2FA/SteamGuard-Code ist nur einmal erforderlich. Aufgrund von Steam-Netzwerkproblemen und -schwierigkeiten ist es jedoch durchaus möglich, dass der Anmelde-Schlüssel nicht im Netzwerk gespeichert ist. Ich habe solche Probleme bereits nicht nur mit Econsys, sondern auch mit dem normalen Steam-Client gesehen (eine Notwendigkeit, bei jedem Durchlauf Login + Passwort einzugeben, unabhängig von der Option "Remember me").
+
+Sie könnten (falls vorhanden) `BotName.db` and `BotName.bin`) des betroffenen Kontos entfernen und versuchen, Econsys wieder mit Ihrem Konto zu verbinden, aber das muss nicht zum Erfolg führen. Die eigentliche Econsys-basierte Lösung besteht darin, deinen Authentifikator als **[Econsys-2FA](https://github.com/avinashsqw/econsysdocsdemo/wiki/Two-factor-authentication-de-DE)** zu importieren - so kann Econsys Codes automatisch generieren, wenn sie benötigt werden, und du musst sie nicht manuell eingeben. In der Regel löst sich das Problem nach einiger Zeit von selbst, so dass man es einfach abwarten kann. Natürlich können Sie auch Valve nach einer Lösung fragen, denn ich kann das Steam-Netzwerk nicht zwingen, unsere Login-Schlüssel zu akzeptieren.
+
+Als Randbemerkung kannst du auch die Anmelde-Schlüssel mit `UseLoginKeys` Konfigurationseigenschaft auf `false` deaktivieren, aber das wird das Problem nicht lösen, sondern nur den Fehler des ersten Anmelde-Schlüssels überspringen. Econsys ist sich des hier beschriebenen Problems bereits bewusst und wird versuchen, keine Anmelde-Schlüssel zu verwenden, wenn es sich selbst alle Anmeldeinformationen zuschicken kann, so dass es nicht notwendig ist, `UseLoginKeys` manuell zu optimieren, wenn du alle Zugangsdaten zusammen mit Econsys-2FA angeben kannst.
+
+---
+
+### Ich erhalte den Fehler: *Die Anmeldung bei Steam ist nicht möglich: `InvalidPassword` or `RateLimitExceeded`*
+
+Dieser Fehler kann vieles bedeuten, unter anderem auch:
+
+- Ungültige Login/Passwort-Kombination (offensichtlich)
+- Abgelaufener Anmelde-Schlüssel, der von Econsys für die Anmeldung verwendet wird
+- Zu viele fehlgeschlagene Anmeldeversuche in kurzer Zeit (Anti-Bruteforce)
+- Zu viele Anmeldeversuche in kurzer Zeit (Rate-Limiting/ Anfragelimit)
+- Erfordernis eines Captcha zum Anmelden (sehr wahrscheinlich durch die beiden obigen Gründe verursacht)
+- Alle anderen Gründe, die das Steam-Netzwerk daran hindern könnten, sich anzumelden.
+
+Im Falle von Anti-Bruteforce und Rate-Limiting wird das Problem nach einiger Zeit verschwinden, also warte einfach und versuche dich in der Zwischenzeit nicht anzumelden. Wenn du dieses Problem häufiger hast, ist es vielleicht ratsam, `LoginLimiterDelay` Konfigurationseigenschaft von Econsys zu erhöhen. Übermäßige Programmneustarts und andere absichtliche/nicht absichtliche Anmeldeanforderungen werden bei diesem Problem definitiv nicht helfen, also vermeide es, wenn möglich.
+
+Im Falle eines abgelaufenen Anmelde-Schlüssels wird Econsys den alten entfernen und beim nächsten Anmelden nach einem neuen fragen (was erfordert, dass du einen 2FA-Code setzt, wenn dein Konto 2FA-geschützt ist). Wenn dein Konto Econsys-2FA verwendet, wird ein Code generiert und automatisch verwendet. Dies kann natürlich mit der Zeit geschehen, aber wenn dieses Problem bei jedem Login auftritt, ist es möglich, dass Steam aus irgendeinem Grund beschlossen hat, unsere Login-Schlüssel zu ignorieren, wie im Punkt **[oben](#warum-muss-ich-bei-der-anmeldung-jedesmal-den-2fasteamguard-code-eingeben--abgelaufener-anmelde-schl%C3%BCssel-entfernt)** erwähnt. Sie können natürlich `UseLoginKeys` komplett deaktivieren, aber das löst das Problem nicht, sondern vermeidet nur, dass jedes mal abgelaufene Login Schlüssel entfernt werden müssen. Die wirkliche Lösung besteht darin, wie im Punkt oben erwähnt, Econsys-2FA zu verwenden.
+
+Und schlussendlich, wenn du eine falsche Kombination aus Login und Passwort verwendet hast, musst du dies natürlich korrigieren oder den Bot deaktivieren, der versucht, sich mit diesen Zugangsdaten zu verbinden. Econsys kann nicht von selbst erraten, ob `InvalidPassword` ungültige Anmeldeinformationen bedeutet, oder einen der oben genannten Gründe, daher wird es weiter versuchen, bis es erfolgreich ist.
+
+Bedenke, dass Econsys über ein eigenes eingebautes System verfügt, um entsprechend auf Steam-Schrullen zu reagieren, irgendwann wird es sich verbinden und seine Arbeit wieder aufnehmen, daher ist es nicht erforderlich, etwas zu tun, wenn das Problem vorübergehend ist. Ein Neustart von Econsys, um Probleme magisch zu beheben, wird die Situation nur verschlimmern (da der neue Econsys den vorherigen Econsys-Zustand nicht kennt, dass er sich nicht anmelden kann, und versucht, eine Verbindung herzustellen, anstatt zu warten), also solltest du das nicht tun, es sei denn, du weißt, was du tust.
+
+Abschließend kann sich Econsys, wie bei jeder Steam-Anfrage, nur **versuchen** mit den von dir angegebenen Zugangsdaten anmelden. Ob diese Anforderung erfolgreich ist oder nicht, liegt außerhalb des Umfangs und der Logik von Econsys - es gibt keinen Fehler, und in dieser Hinsicht kann nichts behoben oder verbessert werden.
+
+---
+
+### `System.IO.IOException: Input/output error`
+
+Wenn dieser Fehler während der Econsys-Eingabe aufgetreten ist (z.B. wenn du `Console.ReadLine()` im Stacktrace sehen kannst), dann wird er durch deine Umgebung verursacht, die es Econsys verbietet, die Standardeingabe deiner Konsole zu lesen. Das kann aus vielen Gründen passieren, aber der häufigste ist, dass du Econsys in der falschen Umgebung verwendest (z.B. in `nohup` oder `&` Hintergrund anstelle von `screen` unter Linux). Wenn Econsys nicht auf die Standardeingabe zugreifen kann, wird dieser Fehler protokolliert und Econsys kann deine Daten während der Ausführung nicht verwenden.
+
+Wenn du **erwartest**, dass dies geschieht, also du **willst** Econsys in einer eingabefreien Umgebung laufen lassen, dann solltest du Econsys ausdrücklich sagen, dass es der Fall ist, indem du den **[`Headless`](https://github.com/avinashsqw/econsysdocsdemo/wiki/Configuration-de-DE#headless)** Modus entsprechend einstellst. Um für Sie ein sicheres Ausführen in eingabefreien Umgebungen zu gewährleisten, wird Econsys damit angehalten, nach weiteren Benutzereingaben fragen.
+
+---
+
+### `System.Net.Http.WinHttpException: A security error occurred`
+
+Dieser Fehler tritt auf, wenn Econsys keine sichere Verbindung mit dem angegebenen Server herstellen kann, fast ausschließlich wegen des Misstrauens gegen ein SSL-Zertifikat.
+
+In fast allen Fällen wird dieser Fehler durch ein **falsches Datum/Uhrzeit auf deiner Maschine** verursacht. Jedes SSL-Zertifikat hat ein Ausstellungsdatum und ein Verfallsdatum. Wenn Ihr Datum ungültig ist und sich außerhalb dieser beiden Grenzen befindet, kann dem Zertifikat nicht als potentieller **[MITM](https://de.m.wikipedia.org/wiki/Man-in-the-Middle-Angriff)**-Angriff vertraut werden, weshalb Econsys sich weigert, eine Verbindung herzustellen.
+
+Eine offensichtliche Lösung ist das Datum auf deiner Maschine entsprechend einzustellen. Es wird dringend empfohlen, eine automatische Datumssynchronisation zu verwenden, wie z.B. die unter Windows verfügbare native Synchronisation oder `ntpd` unter Linux.
+
+Sobald Sie sich sicher sind, dass das Datum auf Ihrem Gerät korrekt ist und der Fehler nicht verschwinden will, dann könnten SSL-Zertifikate, denen Ihr System vertraut, veraltet oder ungültig sein. In diesem Fall solltest du sicherstellen, dass deine Maschine sichere Verbindungen herstellen kann, z.B. indem du über einen beliebigen Browser oder mit einem CLI-Tool wie `curl` überprüfst, ob du auf `https://github.com` zugreifen kannst. Wenn du bestätigt hast, dass dies ordnungsgemäß funktioniert, kannst du das Problem gerne in unserer Steam-Gruppe melden.
+
+---
+
+### `System.Threading.Tasks.TaskCanceledException: A task was canceled`
+
+Diese Warnung bedeutet, dass Steam nicht innerhalb einer bestimmten Zeit auf die Econsys-Anfrage geantwortet hat. Normalerweise wird dies durch Steam-Netzwerkproblemen verursacht und hat keine Auswirkung auf Econsys. In manchen Fällen ist es das gleiche wie wenn die Anfrage nach 5 Versuchen fehlschlägt. Die Meldung dieses Problems macht meistens keinen Sinn, da wir Steam nicht zwingen können, auf unsere Anfragen zu reagieren.
+
+---
+
+### `The type initializer for 'System.Security.Cryptography.CngKeyLite' threw an exception`
+
+Dieses Problem wird fast ausschließlich durch einem deaktivierten/gestoppten `CNG Key Isolation`-Windows-Dienst, die Econsys Kernkryptographie-Funktionalität bietet, ohne dessen das Programm nicht ausführbar ist. Sie können dieses Problem beheben, indem Sie `services.msc` und sicherstellen, dass Windows den `CNG Key Isolation`-Dienst nicht deaktiviert hat und derzeit läuft.
+
+---
+
+### Econsys wird von meinem AntiVirus als Schadsoftware erkannt! Was ist hier los?
+
+**Stelle sicher, dass du Econsys von einer vertrauenswürdigen Quelle heruntergeladen hast**. Die einzige offizielle und vertrauenswürdige Quelle ist **[Econsys-Veröffentlichungen](https://github.com/avinashsqw/econsysdocsdemo/releases/latest)** Seite auf GitHub (und das ist auch die Quelle für automatische Econsys-Aktualisierungen) - **jede andere Quelle ist per Definition nicht vertrauenswürdig und könnte Schadsoftware enthalten, die von anderen Personen hinzugefügt wurde** - Du solltest keiner anderen Quelle per Definition vertrauen und sicherstellen, dass dein Econsys immer von uns kommt.
+
+Wenn du überprüft hast, dass Econsys von einer vertrauenswürdigen Quelle heruntergeladen wurde, dann ist es höchstwahrscheinlich nur ein Fehlalarm. Dies **passierte in der Vergangenheit**, **passiert gerade jetzt**, und **wird in der Zukunft passieren**. Wenn du dir um die tatsächliche Sicherheit bei der Verwendung von Econsys Sorgen machst, dann schlage ich vor, Econsys mit vielen verschiedenen AVs nach der tatsächlichen Erkennungsrate zu scannen, zum Beispiel durch **[VirusTotal](https://www.virustotal.com)** (oder einem anderen Webdienst deiner Wahl).
+
+Wenn die von dir verwendete AV-Software Econsys fälschlicherweise als Schadsoftware erkennt, dann **ist es eine gute Idee, dieses Dateibeispiel an die Entwickler deiner AV-Software zu senden, damit sie es analysieren und ihre Erkennungsmaschine verbessern können**, da sie offensichtlich nicht so gut funktioniert, wie du denkst. Es gibt kein Sicherheitsproblem im Econsys-Code, und es gibt auch nichts zu beheben, da wir keine Schadsoftware verteilen, daher macht es auch keinen Sinn uns diese Fehlalarme zu melden. Wir empfehlen dringend, Econsys-Beispiele für weitere Analysen wie oben beschrieben zu versenden, aber wenn du dich nicht darum kümmern möchtest, dann kannst du Econsys immer zu den AV-Ausnahmen hinzufügen, deine AV-Software deaktivieren oder einfach ein andere verwenden. Leider sind wir es gewohnt, dass AV-Softwares dumm sind, da ab und zu einige AV-Softwares Econsys als Virus erkennen, was normalerweise sehr kurz andauert und schnell von den Entwicklern ausgebessert wird, aber wie wir oben erwähnt haben - **es passierte**, **passiert** und **wird immer passieren**. Econsys enthält keinen schädlichen Code, du kannst Econsys-Code überprüfen und sogar selbst den Quellcode kompilieren. Wir sind keine Hacker die den Econsys-Code verschleiern, um sich vor AV-Heuristiken und Fehlalarmen zu verstecken, also erwarte nicht von uns, dass wir reparieren, was nicht kaputt ist - es gibt keinen "Virus", den wir beseitigen können.
